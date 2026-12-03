@@ -1,0 +1,2288 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="robots" content="noindex, nofollow">
+<title>Argumentador DS 60 · 400R DN</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700&display=swap">
+<style>
+  :root{
+    --red:#A71D21; --red-ink:#8E1A1D; --pink:#FDF3F3; --gray:#F6F5F2;
+    --ink:#1A1A1A; --muted:#5A5550; --line:#E3E0D9; --bg:#FFFFFF; --warn:#8A5800;
+    --good:#2F6B4F; --radius:10px;
+  }
+  *{box-sizing:border-box}
+  body{margin:0;font-family:'Roboto',Arial,sans-serif;background:var(--bg);color:var(--ink);font-size:16px;line-height:1.5}
+  header{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:4px solid var(--red)}
+  .top{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px 16px;max-width:980px;margin:0 auto}
+  .top h1{font-size:18px;margin:0;font-weight:700}
+  .top h1 span{display:block;font-size:12px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--red)}
+  .tabs{display:flex;gap:4px;padding:0 16px 8px;max-width:980px;margin:0 auto;overflow-x:auto}
+  .tab{flex:0 0 auto;border:1px solid var(--line);background:var(--gray);color:var(--ink);padding:8px 14px;border-radius:999px;font:500 14px 'Roboto',sans-serif;cursor:pointer}
+  .tab[aria-selected="true"]{background:var(--red);border-color:var(--red);color:#fff}
+  main{max-width:980px;margin:0 auto;padding:16px 16px 64px}
+  section[hidden]{display:none}
+  h2{font-size:22px;margin:4px 0 4px}
+  .eyebrow{font-size:12px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--red);margin:0}
+  .lede{color:var(--muted);margin:0 0 16px}
+  .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px}
+  label{display:block;font-size:13px;font-weight:700;margin-bottom:4px}
+  select,input,textarea{width:100%;font:16px 'Roboto',sans-serif;padding:10px 12px;border:1px solid var(--line);border-radius:8px;background:#fff;color:var(--ink)}
+  select:focus,input:focus,textarea:focus{outline:2px solid var(--red);outline-offset:1px}
+  .card{background:var(--gray);border-radius:var(--radius);padding:16px;margin-top:12px}
+  .card h3{margin:0 0 8px;font-size:16px}
+  .card.hl{background:var(--pink);border:2px solid var(--red)}
+  .card.hl h3{color:var(--red)}
+  .card ul{margin:0;padding-left:20px}
+  .card li{margin:4px 0}
+  .tag{display:inline-block;font-size:11px;font-weight:700;letter-spacing:.04em;text-transform:uppercase;padding:2px 8px;border-radius:999px;background:#fff;border:1px solid var(--line);margin-right:6px;color:var(--muted)}
+  .spin{display:grid;grid-template-columns:34px 1fr;gap:6px 10px;align-items:start}
+  .spin b{display:inline-flex;align-items:center;justify-content:center;width:28px;height:28px;border-radius:50%;background:var(--red);color:#fff;font-size:14px}
+  .btn{display:inline-flex;align-items:center;gap:8px;border:none;background:var(--red);color:#fff;font:700 15px 'Roboto',sans-serif;padding:11px 18px;border-radius:8px;cursor:pointer}
+  .btn:hover{background:var(--red-ink)}
+  .btn.sec{background:#fff;color:var(--red);border:2px solid var(--red)}
+  .btn:disabled{opacity:.5;cursor:not-allowed}
+  .row{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-top:12px}
+  .note{font-size:13px;color:var(--muted)}
+  .warn{color:var(--warn);font-weight:700}
+  .ai-out{white-space:pre-wrap}
+  /* chat */
+  .chat{border:1px solid var(--line);border-radius:var(--radius);height:52vh;min-height:300px;overflow-y:auto;padding:12px;background:#fff;display:flex;flex-direction:column;gap:10px;margin-top:12px}
+  .msg{max-width:85%;padding:10px 12px;border-radius:12px;white-space:pre-wrap}
+  .msg.me{align-self:flex-end;background:var(--red);color:#fff;border-bottom-right-radius:4px}
+  .msg.cli{align-self:flex-start;background:var(--gray);border-bottom-left-radius:4px}
+  .msg.sys{align-self:center;background:transparent;color:var(--muted);font-size:13px;text-align:center}
+  .who{font-size:11px;font-weight:700;opacity:.8;margin-bottom:2px;text-transform:uppercase;letter-spacing:.04em}
+  .composer{display:flex;gap:8px;margin-top:8px}
+  .composer textarea{resize:none;height:48px}
+  .ouvir{border:0;background:transparent;color:inherit;opacity:.65;cursor:pointer;padding:2px 4px;margin-left:6px;vertical-align:middle;border-radius:6px;line-height:0}
+  .ouvir:hover,.ouvir:focus-visible{opacity:1;background:rgba(0,0,0,.06)}
+  .msg.falando{outline:2px solid var(--red);outline-offset:2px}
+  .ouvir-btn{display:inline-flex;align-items:center;gap:6px}
+  .chip-btn{border:0;cursor:pointer;display:inline-flex;align-items:center;gap:4px;font-family:inherit}
+  .chip-btn[aria-pressed="true"]{background:var(--ink, #1A1A1A);color:#fff}
+  .mic{display:inline-flex;align-items:center;gap:6px;white-space:nowrap}
+  .mic[hidden]{display:none}
+  .mic.ouvindo{background:var(--red);color:#fff;border-color:var(--red);animation:pulsar 1.2s ease-in-out infinite}
+  @keyframes pulsar{0%,100%{box-shadow:0 0 0 0 rgba(167,29,33,.45)}50%{box-shadow:0 0 0 8px rgba(167,29,33,0)}}
+  @media (prefers-reduced-motion:reduce){.mic.ouvindo{animation:none}}
+  .voz-dica{font-size:12px;color:var(--muted);margin:4px 0 0;min-height:16px}
+  .score{display:grid;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));gap:8px;margin-top:8px}
+  .kpi{background:#fff;border-radius:8px;padding:10px;border-top:4px solid var(--red)}
+  .kpi strong{display:block;font-size:24px;color:var(--red)}
+  .kpi span{font-size:12px;color:var(--muted)}
+  table{width:100%;border-collapse:collapse;font-size:14px;margin-top:8px}
+  th,td{text-align:left;padding:8px;border-bottom:1px solid var(--line);vertical-align:top}
+  th{background:var(--gray)}
+  .big{font-size:28px;font-weight:700;color:var(--red)}
+  .spinner{width:16px;height:16px;border:3px solid rgba(255,255,255,.4);border-top-color:#fff;border-radius:50%;animation:spin 1s linear infinite}
+  .btn.sec .spinner{border-color:rgba(167,29,33,.3);border-top-color:var(--red)}
+  @keyframes spin{to{transform:rotate(360deg)}}
+  @media (prefers-reduced-motion:reduce){.spinner{animation:none}}
+  .banner{background:var(--pink);border:2px solid var(--red);border-radius:8px;padding:10px 12px;margin-bottom:12px;font-size:14px}
+  .ficha{background:var(--gray);border-left:6px solid var(--red);border-radius:var(--radius);padding:16px;margin-top:12px}
+  .ficha h3{margin:0 0 8px;font-size:16px}
+  .ficha dl{display:grid;grid-template-columns:140px 1fr;gap:6px 12px;margin:0;font-size:15px}
+  .ficha dt{font-weight:700;color:var(--muted)}
+  .ficha dd{margin:0}
+  @media (max-width:560px){.ficha dl{grid-template-columns:1fr}.ficha dt{margin-top:6px}}
+  .hud{position:sticky;top:96px;z-index:4;background:#fff;border:1px solid var(--line);border-radius:var(--radius);padding:10px 12px;margin-top:12px;display:grid;gap:8px;box-shadow:0 2px 8px rgba(0,0,0,.06)}
+  .hud-row{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+  .hud-label{font-size:12px;font-weight:700;text-transform:uppercase;letter-spacing:.04em;color:var(--muted)}
+  .therm{flex:1;min-width:140px;height:14px;background:var(--gray);border-radius:999px;overflow:hidden}
+  .therm-fill{height:100%;width:0;background:var(--red);transition:width .5s}
+  .therm-fill.morno{background:#C98A1B}.therm-fill.quente{background:var(--good)}
+  .hud-val{font-weight:700;min-width:36px;text-align:right}
+  .ladder{display:flex;gap:4px}
+  .ladder span{display:inline-flex;gap:4px;align-items:center;padding:4px 10px;border-radius:999px;background:var(--gray);color:var(--muted);font-weight:700;font-size:13px;transition:background .3s}
+  .ladder span.on{background:var(--red);color:#fff}
+  .ladder i{font-style:normal;font-weight:400}
+  .chip{padding:4px 10px;border-radius:999px;background:var(--gray);font-size:13px;font-weight:700;color:var(--muted)}
+  .chip.ok{background:var(--good);color:#fff}
+  .msg.evt{align-self:stretch;max-width:100%;background:#FFF6E0;border:1px dashed #C98A1B;color:#5A3E00;font-size:14px}
+  .delta{font-size:12px;font-weight:700;margin-left:6px}
+  .delta.up{color:var(--good)}.delta.down{color:var(--red)}
+  .fim{border-radius:var(--radius);padding:16px;margin-top:12px;font-weight:700;font-size:18px;text-align:center}
+  .fim.win{background:#E6F2EC;color:var(--good);border:2px solid var(--good)}
+  .fim.lose{background:var(--pink);color:var(--red);border:2px solid var(--red)}
+  @media (prefers-reduced-motion:reduce){.therm-fill,.ladder span{transition:none}}
+  .cena{margin-top:12px;border-radius:var(--radius);overflow:hidden;border:1px solid var(--line);background:#fff}
+  .cena svg{display:block;width:100%;height:auto}
+  .cena-leg{display:flex;justify-content:space-between;gap:8px;padding:6px 10px;font-size:13px;color:var(--muted);border-top:1px solid var(--line)}
+  .ava{width:28px;height:34px;vertical-align:middle;margin-right:6px}
+  .msg.cli{display:block}
+  .fim svg{display:block;width:100%;height:auto;border-radius:8px;margin-top:10px}
+  .chuva{animation:chover .6s linear infinite}
+  @keyframes chover{from{transform:translate(0,-10px)}to{transform:translate(-4px,10px)}}
+  @media (prefers-reduced-motion:reduce){.chuva{animation:none}}
+  /* ===== jogo: layout ===== */
+  .chk{display:flex;gap:6px;align-items:center;font-weight:400;margin:0}
+  .chk input{width:auto}
+  .setup-grid{display:grid;gap:16px}
+  .setup-cena{display:none}
+  .game{display:none}
+  #sim.playing .setup{display:none}
+  #sim.playing .game{display:grid;gap:12px}
+  .side{display:flex;flex-direction:column;gap:10px;min-height:0}
+  .cena{border-radius:var(--radius);overflow:hidden;border:1px solid var(--line);aspect-ratio:64/30;position:relative;background:#DDE3E6}
+  .cena > svg{display:block;width:100%;height:100%}
+  .toast svg{flex:0 0 auto;width:18px;height:18px}
+  .toast{position:absolute;left:10px;top:10px;right:10px;display:flex;gap:8px;align-items:center;background:rgba(255,255,255,.94);border-left:4px solid #C98A1B;border-radius:6px;padding:8px 10px;font-size:13px;color:#4A3500;box-shadow:0 2px 8px rgba(0,0,0,.15)}
+  .cena-tag{position:absolute;right:8px;top:8px;background:rgba(26,26,26,.7);color:#fff;font-size:12px;padding:3px 8px;border-radius:999px}
+  .prod{display:grid;grid-template-columns:52px 1fr auto;gap:10px;align-items:center;background:var(--gray);border-radius:var(--radius);padding:10px}
+  .silh{width:52px;height:52px;display:block}
+  .prod-info{display:flex;flex-direction:column;line-height:1.3;min-width:0}
+  .prod-info strong{font-size:15px}
+  .prod-info span{font-size:13px;color:var(--muted)}
+  .prod-gauge{display:flex;flex-direction:column;align-items:center}
+  .gauge{width:96px;height:auto;display:block}
+  #humorTxt{font-size:12px;font-weight:700}
+  .painel{display:flex;flex-direction:column;gap:8px}
+  .ladder{display:grid;grid-template-columns:repeat(4,1fr);gap:4px}
+  .ladder span{display:flex;flex-direction:column;align-items:center;padding:6px 4px;border-radius:8px;background:var(--gray);color:var(--muted);font-size:11px;transition:background .3s}
+  .ladder span b{font-size:16px}
+  .ladder span i{font-style:normal;font-weight:700;font-size:13px}
+  .ladder span.on{background:var(--red);color:#fff}
+  .chips{display:flex;gap:6px;flex-wrap:wrap}
+  .chip{padding:4px 10px;border-radius:999px;background:var(--gray);font-size:12px;font-weight:700;color:var(--muted)}
+  .chip.ok{background:var(--good);color:#fff}
+  .ficha-mini{background:var(--gray);border-radius:var(--radius);padding:8px 12px;font-size:13px}
+  .ficha-mini summary{cursor:pointer;font-weight:700}
+  .ficha-mini dl{display:grid;grid-template-columns:110px 1fr;gap:4px 8px;margin:8px 0 0}
+  .ficha-mini dt{font-weight:700;color:var(--muted)}.ficha-mini dd{margin:0}
+  .side-btns{margin-top:0}
+  .chatcol{display:flex;flex-direction:column;min-height:0}
+  .chatcol .chat{margin-top:0;height:52vh}
+  .ini{display:inline-flex;align-items:center;justify-content:center;width:22px;height:22px;border-radius:50%;font-size:10px;font-weight:700;color:#fff;margin-right:6px;vertical-align:middle}
+  .msg.evt{align-self:stretch;max-width:100%;background:#FFF6E0;border-left:4px solid #C98A1B;color:#4A3500;font-size:14px;display:flex;gap:8px;align-items:flex-start}
+  .fimcard{display:flex;gap:12px;align-items:center;border-radius:var(--radius);padding:14px;font-weight:700}
+  .fimcard.win{background:#E6F2EC;color:var(--good);border:2px solid var(--good)}
+  .fimcard.lose{background:var(--pink);color:var(--red);border:2px solid var(--red)}
+  .overlay{position:fixed;inset:0;background:rgba(20,20,20,.45);z-index:20;display:flex;align-items:center;justify-content:center;padding:16px}
+  .overlay[hidden]{display:none}
+  .overlay-box{background:#fff;border-radius:12px;max-width:720px;width:100%;max-height:90vh;overflow:auto;padding:4px 16px 16px}
+  .chuva{animation:chover .5s linear infinite}
+  @keyframes chover{from{transform:translate(0,-12px)}to{transform:translate(-5px,12px)}}
+  @media (prefers-reduced-motion:reduce){.chuva{animation:none}.ladder span{transition:none}}
+  /* ===== computador: tudo numa tela ===== */
+  @media (min-width:1024px){
+    main{max-width:1400px}
+    .setup-grid{grid-template-columns:1fr 1fr;align-items:start}
+    .setup-cena{display:block;border-radius:var(--radius);overflow:hidden;border:1px solid var(--line);aspect-ratio:64/30}
+    .setup-cena svg{display:block;width:100%;height:100%}
+    body.jogando{overflow:hidden}
+    body.jogando #keyBanner{display:none}
+    body.jogando main{padding-bottom:0;padding-top:12px}
+    #sim.playing .game{grid-template-columns:minmax(360px,440px) 1fr;height:calc(100vh - 150px);gap:16px}
+    .side{overflow-y:auto;padding-right:2px}
+    #sim.playing .cena{aspect-ratio:4/3.1}
+    #sim.playing .cena .cena-fundo svg,#sim.playing .cena .produtor{height:100%}
+    #sim.playing .legenda,#sim.playing .cena .toast{left:52%}
+    .chatcol .chat{height:auto;flex:1}
+  }
+  .crit{margin-top:10px}
+  .crit-top{display:flex;justify-content:space-between;font-size:14px}
+  .crit-bar{height:8px;background:#fff;border-radius:999px;overflow:hidden;margin:4px 0}
+  .crit-bar div{height:100%}
+  .crit p{margin:0;font-size:13px;color:var(--muted)}
+  .envio-ok{margin:12px 0 0;padding:10px 12px;border-radius:8px;background:#E6F2EC;color:var(--good);font-weight:700}
+  .envio-erro{margin:12px 0 0;padding:10px 12px;border-radius:8px;background:var(--pink);color:var(--red);font-weight:700}
+  body.turma [data-tab="guia"], body.turma [data-tab="cfg"], body.turma #btnSortear, body.turma label.chk, body.turma #keyBanner{display:none}
+  /* ===== produtor animado, de frente ===== */
+  .cena-fundo{position:absolute;inset:0}
+  .cena-fundo svg{display:block;width:100%;height:100%}
+  .produtor{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+  .produtor g{transform-box:fill-box}
+  .pr-corpo{transform-origin:50% 100%;animation:respirar 4.4s ease-in-out infinite}
+  @keyframes respirar{0%,100%{transform:scale(1,1)}50%{transform:scale(1.006,1.012)}}
+  .pr-cabeca{transform-origin:50% 90%;transition:transform .5s ease}
+  .pose{opacity:0;transition:opacity .35s ease}
+  .produtor[data-pose="neutro"] .pose[data-p="neutro"],.produtor[data-pose="cruzado"] .pose[data-p="cruzado"],.produtor[data-pose="cintura"] .pose[data-p="cintura"],
+  .produtor[data-pose="aberto"] .pose[data-p="aberto"],.produtor[data-pose="telefone"] .pose[data-p="telefone"],.produtor[data-pose="papel"] .pose[data-p="papel"],
+  .produtor[data-pose="aperto"] .pose[data-p="aperto"]{opacity:1}
+  .produtor[data-pose="ceu"] .pose[data-p="neutro"],.produtor[data-pose="olhaLado"] .pose[data-p="cintura"],.produtor[data-pose="vira"] .pose[data-p="neutro"]{opacity:1}
+  /* olhos: piscar e direção do olhar */
+  .olhos{transform-origin:50% 50%;animation:piscar 4.8s infinite}
+  @keyframes piscar{0%,93%,100%{transform:scaleY(1)}96%{transform:scaleY(.1)}}
+  .pupilas{transition:transform .4s ease}
+  .produtor[data-pose="telefone"] .pupilas,.produtor[data-pose="olhaLado"] .pupilas{transform:translateX(3px)}
+  .produtor[data-pose="papel"] .pupilas{transform:translateY(1.6px)}
+  .produtor[data-pose="ceu"] .pupilas{transform:translateY(-1.6px)}
+  .produtor[data-pose="ceu"] .pr-cabeca{transform:translateY(-3px) rotate(-3deg)}
+  .produtor[data-pose="papel"] .pr-cabeca{transform:translateY(3px)}
+  .produtor[data-pose="telefone"] .pr-cabeca{transform:rotate(-5deg)}
+  .produtor[data-pose="olhaLado"] .pr-cabeca{transform:translateX(3px) rotate(4deg)}
+  /* sobrancelhas e boca conforme o humor */
+  .sob,.bf,.boca-aberta{transform-box:fill-box}
+  .sob{transition:transform .5s ease;transform-origin:50% 50%}
+  .produtor[data-humor="impaciente"] .sob-e{transform:translateY(2px) rotate(10deg)}
+  .produtor[data-humor="impaciente"] .sob-d{transform:translateY(2px) rotate(-10deg)}
+  .produtor[data-humor="desconfiado"] .sob-e{transform:translateY(1.5px) rotate(6deg)}
+  .produtor[data-humor="desconfiado"] .sob-d{transform:translateY(-2.5px)}
+  .produtor[data-humor="animado"] .sob,.produtor[data-pose="ceu"] .sob{transform:translateY(-2.5px)}
+  .bf,.boca-aberta{opacity:0;transition:opacity .2s}
+  .produtor[data-humor="impaciente"] .bf-seria,.produtor[data-humor="desconfiado"] .bf-neutra,
+  .produtor[data-humor="interessado"] .bf-neutra,.produtor[data-humor="animado"] .bf-sorriso{opacity:1}
+  .produtor[data-pose="aperto"] .bf{opacity:0}.produtor[data-pose="aperto"] .bf-sorriso{opacity:1}
+  /* falando: boca abre e fecha, cabeça acompanha */
+  .produtor.fala .bf{opacity:0!important}
+  .produtor.fala .boca-aberta{opacity:1;transform-origin:50% 0;animation:falar .26s ease-in-out infinite alternate}
+  @keyframes falar{from{transform:scaleY(.25)}to{transform:scaleY(1)}}
+  .produtor.fala .pr-cabeca{animation:cabecaFala 1.3s ease-in-out infinite}
+  @keyframes cabecaFala{0%,100%{transform:rotate(0)}35%{transform:rotate(-1.6deg) translateY(-.6px)}70%{transform:rotate(1.2deg)}}
+  .produtor.fala .gesto{transform-origin:0% 100%;animation:gesto 1.5s ease-in-out infinite}
+  @keyframes gesto{0%,100%{transform:translateY(0)}50%{transform:translateY(-7px)}}
+  /* reações */
+  .produtor.acena .pr-cabeca{animation:acenar 1.1s ease-in-out}
+  @keyframes acenar{0%,100%{transform:translateY(0)}20%,60%{transform:translateY(4px) scaleY(.98)}40%,80%{transform:translateY(-1px)}}
+  .produtor.nega .pr-cabeca{animation:negar 1s ease-in-out}
+  @keyframes negar{0%,100%{transform:translateX(0)}20%,60%{transform:translateX(-4px) rotate(-1.5deg)}40%,80%{transform:translateX(4px) rotate(1.5deg)}}
+  .produtor[data-pose="aperto"] .mao-aperto{transform-origin:0% 50%;animation:sacudir .45s ease-in-out 4 .5s}
+  @keyframes sacudir{0%,100%{transform:translateY(0)}50%{transform:translateY(6px)}}
+  .pr-andar{transition:transform 2.6s ease-in .8s,opacity 1.4s ease-in 1.8s}
+  .produtor[data-pose="vira"] .pr-andar{transform:translateX(-170px);opacity:0}
+  /* legenda do que o produtor está falando */
+  .legenda{position:absolute;left:47%;right:8px;bottom:10px;background:rgba(255,255,255,.95);color:#1A1A1A;font-size:13.5px;line-height:1.35;padding:7px 10px;border-radius:10px;box-shadow:0 2px 8px rgba(0,0,0,.18);opacity:0;transform:translateY(4px);transition:opacity .3s,transform .3s;pointer-events:none}
+  .legenda::before{content:"";position:absolute;left:-7px;bottom:14px;border:7px solid transparent;border-left:0;border-right-color:rgba(255,255,255,.95)}
+  .legenda.on{transform:none}
+  .produtor.fala.fala-audio .boca-aberta{animation:none;transition:transform .05s linear}
+  .cena .toast{left:47%;right:8px;top:8px;font-size:12px;padding:6px 8px}
+  .legenda.on{opacity:1}
+  @media (prefers-reduced-motion:reduce){.produtor *{animation:none!important;transition:none!important}}
+
+
+  /* ===== expressão corporal conforme o interesse ===== */
+  .pr-postura{transform-origin:50% 100%;transition:transform 1.4s cubic-bezier(.3,.7,.3,1)}
+  .palpebras{transition:transform .6s ease;transform:translateY(-3.2px)}
+  .produtor[data-humor="desconfiado"] .palpebras{transform:translateY(-.2px)}
+  .produtor[data-humor="impaciente"] .palpebras{transform:translateY(-1.1px)}
+  .produtor[data-humor="animado"] .palpebras{transform:translateY(-4px)}
+  .produtor[data-pose="queixo"] .pupilas{transform:translate(-2.4px,-1.6px)}
+  .produtor[data-pose="queixo"] .pr-cabeca{transform:rotate(-3deg)}
+  .produtor[data-pose="relogio"] .pupilas{transform:translate(2px,2px)}
+  .produtor[data-pose="relogio"] .pr-cabeca{transform:translateY(2px) rotate(-2deg)}
+  .produtor[data-pose="relogio"] .pose[data-p="relogio"],.produtor[data-pose="queixo"] .pose[data-p="queixo"]{opacity:1}
+  .produtor.inclina .pr-cabeca{transform:rotate(5deg)}
+  .produtor.olhaLavoura .pupilas{transform:translateX(3.4px)}
+  .produtor.olhaLavoura .pr-cabeca{transform:translateX(2px) rotate(3deg)}
+  @media (prefers-reduced-motion:reduce){.pr-postura,.palpebras{transition:none}}
+
+  /* ===== reações humanas: emoção da fala, gestos, piscar, olhar, peso do corpo, escuta ===== */
+  .pr-corpo{animation:respirar 6.5s ease-in-out infinite}
+  @keyframes respirar{0%,100%{transform:scale(1,1) rotate(0)}25%{transform:scale(1.004,1.008) rotate(.35deg)}50%{transform:scale(1.006,1.012) rotate(0)}75%{transform:scale(1.004,1.008) rotate(-.35deg)}}
+  .produtor .olhos{animation:none}
+  .produtor.pisca .olhos{animation:piscaUma .17s ease-in-out}
+  @keyframes piscaUma{0%,100%{transform:scaleY(1)}50%{transform:scaleY(.08)}}
+  .sacada{transition:transform .12s ease-out}
+  .produtor[data-pose="coca"] .pose[data-p="coca"],.produtor[data-pose="aponta"] .pose[data-p="aponta"],.produtor[data-pose="ombros"] .pose[data-p="ombros"]{opacity:1}
+  .mao-coca{transform-origin:50% 50%;animation:cocar .28s ease-in-out infinite alternate}
+  @keyframes cocar{from{transform:translate(-1px,1px)}to{transform:translate(2px,-2px)}}
+  .produtor[data-pose="aponta"] .pupilas{transform:translateX(3.4px)}
+  .produtor[data-pose="aponta"] .pr-cabeca{transform:translateX(2px) rotate(4deg)}
+  .produtor[data-pose="ombros"] .pr-cabeca{transform:translateY(2.5px) rotate(-4deg)}
+  .produtor[data-pose="coca"] .pr-cabeca{transform:rotate(-5deg)}
+  .produtor[data-pose="coca"] .pupilas{transform:translate(-1.5px,-1.4px)}
+  /* expressões por emoção (sobrepõem as do humor enquanto a emoção dura) */
+  .produtor[data-emocao] .bf{opacity:0}
+  .produtor[data-emocao="neutro"] .bf-neutra,.produtor[data-emocao="satisfeito"] .bf-sorriso,.produtor[data-emocao="rindo"] .bf-riso,
+  .produtor[data-emocao="surpreso"] .bf-o,.produtor[data-emocao="pensativo"] .bf-torta,.produtor[data-emocao="desconfiado"] .bf-torta,
+  .produtor[data-emocao="preocupado"] .bf-tensa,.produtor[data-emocao="irritado"] .bf-seria,.produtor[data-emocao="impaciente"] .bf-seria{opacity:1}
+  .produtor[data-emocao="surpreso"] .sob{transform:translateY(-4.5px)}
+  .produtor[data-emocao="surpreso"] .palpebras{transform:translateY(-4.6px)}
+  .produtor[data-emocao="surpreso"] .pr-cabeca{transform:translateY(-2px)}
+  .produtor[data-emocao="satisfeito"] .sob{transform:translateY(-1.8px)}
+  .produtor[data-emocao="satisfeito"] .palpebras{transform:translateY(-2.4px)}
+  .produtor[data-emocao="rindo"] .sob{transform:translateY(-2.5px)}
+  .produtor[data-emocao="rindo"] .palpebras{transform:translateY(-.6px)}
+  .produtor[data-emocao="rindo"] .pr-cabeca{animation:rir .32s ease-in-out 5 alternate}
+  @keyframes rir{from{transform:translateY(0) rotate(-2deg)}to{transform:translateY(-2.5px) rotate(-3.5deg)}}
+  .produtor[data-emocao="pensativo"] .sob-e{transform:translateY(-3px)}
+  .produtor[data-emocao="pensativo"] .sob-d{transform:translateY(.5px) rotate(-4deg)}
+  .produtor[data-emocao="pensativo"] .pupilas{transform:translate(-2.4px,-1.8px)}
+  .produtor[data-emocao="pensativo"] .pr-cabeca{transform:rotate(-4deg)}
+  .produtor[data-emocao="desconfiado"] .sob-e{transform:translateY(2px) rotate(8deg)}
+  .produtor[data-emocao="desconfiado"] .sob-d{transform:translateY(-3px)}
+  .produtor[data-emocao="desconfiado"] .palpebras{transform:translateY(.4px)}
+  .produtor[data-emocao="desconfiado"] .pr-cabeca{transform:translateX(-1.5px) rotate(3deg)}
+  .produtor[data-emocao="preocupado"] .sob-e{transform:translateY(-1.5px) rotate(-12deg)}
+  .produtor[data-emocao="preocupado"] .sob-d{transform:translateY(-1.5px) rotate(12deg)}
+  .produtor[data-emocao="preocupado"] .pupilas{transform:translateY(1.4px)}
+  .produtor[data-emocao="preocupado"] .pr-cabeca{transform:translateY(2px) rotate(2deg)}
+  .produtor[data-emocao="irritado"] .sob-e{transform:translateY(3px) rotate(14deg)}
+  .produtor[data-emocao="irritado"] .sob-d{transform:translateY(3px) rotate(-14deg)}
+  .produtor[data-emocao="irritado"] .palpebras{transform:translateY(-.8px)}
+  .produtor[data-emocao="irritado"] .pr-cabeca{transform:translateY(-1px)}
+  .produtor[data-emocao="impaciente"] .sob-e{transform:translateY(2px) rotate(8deg)}
+  .produtor[data-emocao="impaciente"] .sob-d{transform:translateY(2px) rotate(-8deg)}
+  .produtor[data-emocao="impaciente"] .palpebras{transform:translateY(-1.2px)}
+  .produtor[data-emocao="impaciente"] .pupilas{transform:translateX(3px)}
+  /* escutando o vendedor (digitando ou falando no microfone) */
+  .produtor.escutando .pr-cabeca{transform:rotate(3deg) translateY(1px)}
+  .produtor.escutando .pupilas{transform:none}
+  .produtor.escutando[data-humor="interessado"] .sob,.produtor.escutando[data-humor="animado"] .sob{transform:translateY(-1.5px)}
+  @media (prefers-reduced-motion:reduce){.pr-corpo,.mao-coca,.produtor[data-emocao="rindo"] .pr-cabeca{animation:none}}
+
+  .aviso-demo{margin:10px 0 0;padding:10px 12px;border-radius:8px;background:#FFF6E0;border-left:4px solid #C98A1B;color:#4A3500;font-size:14px}
+  .aviso-demo[hidden]{display:none}
+  .chip-demo{background:#C98A1B;color:#fff}
+  .chip[hidden]{display:none}
+  .cena .produtor,.setup-cena .produtor{position:absolute;inset:0;width:100%;height:100%}
+  .cena .cena-fundo svg,.setup-cena .cena-fundo svg{display:block;width:100%;height:100%}
+  .setup-cena{position:relative}
+</style>
+</head>
+<body>
+<header>
+  <div class="top">
+    <h1><span>New Leader · Treinamento comercial</span>Argumentador 400R DN (DS 60)</h1>
+  </div>
+  <nav class="tabs" role="tablist">
+    <button class="tab" role="tab" aria-selected="true" data-tab="guia">Argumentar</button>
+    <button class="tab" role="tab" aria-selected="false" data-tab="sim">Jogo: visita à fazenda</button>
+    <button class="tab" role="tab" aria-selected="false" data-tab="calc">Calculadora</button>
+    <button class="tab" role="tab" aria-selected="false" data-tab="cfg">Configurar IA</button>
+  </nav>
+</header>
+
+<main>
+  <div class="banner" id="keyBanner" hidden>Para usar as funções de IA (argumento personalizado e simulador), configure a chave gratuita do Google Gemini na aba <b>Configurar IA</b>. O guia e a calculadora funcionam sem IA.</div>
+
+  <!-- ===================== GUIA ===================== -->
+  <section id="guia" role="tabpanel">
+    <p class="eyebrow">Antes e durante a visita</p>
+    <h2>Monte o argumento para este cliente</h2>
+    <p class="lede">Escolha contra quem você está, o perfil do cliente e a objeção que ouviu.</p>
+    <div class="grid">
+      <div><label for="selComp">Contra quem</label><select id="selComp"></select></div>
+      <div><label for="selPerf">Perfil do cliente</label><select id="selPerf"></select></div>
+      <div><label for="selObj">Objeção que ouviu</label><select id="selObj"></select></div>
+    </div>
+    <div id="guiaOut"></div>
+    <div class="card">
+      <h3>Argumento personalizado com IA</h3>
+      <p class="note">A IA monta um roteiro curto, na ordem SPIN, usando só os dados validados deste guia. Opcional: descreva o cliente.</p>
+      <textarea id="ctxExtra" rows="2" placeholder="Ex.: 3.500 ha em Rio Verde, soja e milho, tem 440R, reclamou de faixa amarela no milho"></textarea>
+      <div class="row"><button class="btn" id="btnPitch">Gerar roteiro com IA</button><span class="note" id="pitchStatus"></span></div>
+      <div id="pitchOut" class="ai-out" style="margin-top:12px"></div>
+    </div>
+  </section>
+
+  <!-- ===================== SIMULADOR ===================== -->
+  <section id="sim" role="tabpanel" hidden>
+    <div class="setup">
+      <p class="eyebrow">Jogo · Posicionamento</p>
+      <h2>Visita à fazenda</h2>
+      <p class="lede">Monte o cenário, leia a ficha da visita e conduza a conversa. Entenda o produtor, encontre a dor e posicione o 400R DN no momento certo. O medidor mostra se a conversa está esquentando.</p>
+      <div class="setup-grid">
+        <div>
+          <div class="grid grupo-box">
+            <div><label for="grpNum">Número do grupo</label><select id="grpNum"></select></div>
+            <div><label for="grpNome">Nome do grupo</label><input id="grpNome" placeholder="Ex.: Concessionária Rio Verde"></div>
+            <div><label for="grpInt">Integrantes</label><input id="grpInt" placeholder="Nomes, separados por vírgula"></div>
+          </div>
+          <div class="grid" style="margin-top:12px">
+            <div><label for="selPersona">Cliente</label><select id="selPersona"></select></div>
+            <div><label for="selEpoca">Época do ano</label><select id="selEpoca"></select></div>
+            <div><label for="selLimite">Tempo da visita</label><select id="selLimite">
+              <option value="10">Curta · 10 perguntas</option>
+              <option value="14" selected>Normal · 14 perguntas</option>
+              <option value="20">Longa · 20 perguntas</option>
+            </select></div>
+          </div>
+          <div class="row">
+            <button class="btn sec" id="btnSortear">Sortear cenário</button>
+            <label class="chk"><input type="checkbox" id="chkEvento" checked> Evento surpresa</label>
+            <label class="chk"><input type="checkbox" id="chkDemo"> Modo demonstração (sem IA)</label>
+          </div>
+          <div id="ficha"></div>
+          <p class="aviso-demo" id="avisoDemo" hidden>Sem a chave da IA, o jogo roda no <b>modo demonstração</b>: o produtor usa respostas prontas e não raciocina. Para conversar com a IA, coloque a chave em <b>Configurar IA</b>.</p>
+          <div class="row"><button class="btn sec ouvir-btn" id="btnOuvirFicha" type="button"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path fill="currentColor" d="M4 9h3.5L12 5v14l-4.5-4H4z"/><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" d="M15.5 9a4 4 0 0 1 0 6M18 6.5a7.5 7.5 0 0 1 0 11"/></svg> Ouvir a ficha</button><button class="btn" id="btnStart">Começar visita</button></div>
+        </div>
+        <div class="setup-cena" id="setupCena"></div>
+      </div>
+    </div>
+
+    <div class="game" id="game">
+      <aside class="side">
+        <div class="cena" id="cena"></div>
+        <div class="prod">
+          <div id="silh"></div>
+          <div class="prod-info"><strong id="prodNome"></strong><span id="prodLocal"></span></div>
+          <div class="prod-gauge"><div id="gauge"></div><span id="humorTxt"></span></div>
+        </div>
+        <div class="painel">
+          <div class="chips"><span class="chip chip-demo" id="chipDemo" hidden>Modo demonstração (sem IA)</span><span class="chip" id="chipDor">Dor: escondida</span><span class="chip" id="chipTempo">Perguntas: 0</span><span class="chip" id="chipTec" title="Perguntas técnicas do produtor sobre a máquina">Máquina: 0 de 3</span><button class="chip chip-btn" id="btnVoz" type="button" aria-pressed="true"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path fill="currentColor" d="M4 9h3.5L12 5v14l-4.5-4H4z"/><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" d="M15.5 9a4 4 0 0 1 0 6M18 6.5a7.5 7.5 0 0 1 0 11"/></svg> <span>Voz ligada</span></button></div>
+        </div>
+        <details class="ficha-mini"><summary>Ficha da visita</summary><div id="fichaMini"></div></details>
+        <div class="row side-btns">
+          <button class="btn sec" id="btnEval">Encerrar e avaliar</button>
+          <button class="btn sec" id="btnNova">Nova visita</button>
+        </div>
+      </aside>
+      <div class="chatcol">
+        <div class="chat" id="chat" aria-live="polite"></div>
+        <div class="composer">
+          <textarea id="chatInput" placeholder="Sua pergunta para o produtor..." disabled></textarea>
+          <button class="btn sec mic" id="btnMic" type="button" title="Falar em vez de digitar" aria-label="Falar em vez de digitar" hidden><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path fill="currentColor" d="M12 15a3.5 3.5 0 0 0 3.5-3.5v-6a3.5 3.5 0 0 0-7 0v6A3.5 3.5 0 0 0 12 15Zm6-3.5a1 1 0 1 0-2 0 4 4 0 0 1-8 0 1 1 0 1 0-2 0 6 6 0 0 0 5 5.9V20H8.5a1 1 0 1 0 0 2h7a1 1 0 1 0 0-2H13v-2.6a6 6 0 0 0 5-5.9Z"/></svg><span>Falar</span></button>
+          <button class="btn" id="btnSend" disabled>Enviar</button>
+        </div>
+        <p class="voz-dica" id="vozDica"></p>
+      </div>
+    </div>
+    <div class="overlay" id="evalOverlay" hidden><div class="overlay-box"><div id="evalOut"></div></div></div>
+  </section>
+
+  <!-- ===================== CALCULADORA ===================== -->
+  <section id="calc" role="tabpanel" hidden>
+    <p class="eyebrow">Degrau de Implicação</p>
+    <h2>Quanto vale cada 1% de adubo no lugar certo</h2>
+    <p class="lede">Use os números do cliente, não os do exemplo.</p>
+    <div class="grid">
+      <div><label for="cArea">Área adubada a lanço (ha)</label><input id="cArea" type="number" inputmode="decimal" value="5000"></div>
+      <div><label for="cDose">Dose média (kg/ha)</label><input id="cDose" type="number" inputmode="decimal" value="130"></div>
+      <div><label for="cPreco">Preço do fertilizante (R$/t)</label><input id="cPreco" type="number" inputmode="decimal" value="2500"></div>
+      <div><label for="cErro">Erro evitado (%)</label><input id="cErro" type="number" inputmode="decimal" value="3"></div>
+      <div><label for="cProd">Produto</label><select id="cProd">
+        <option value="0.8">Ureia (≈800 kg/m³)</option>
+        <option value="1.1">Cloreto de potássio (≈1.100 kg/m³)</option>
+        <option value="1.0">MAP (≈1.000 kg/m³)</option>
+      </select></div>
+      <div><label for="cVel">Velocidade de trabalho (km/h)</label><input id="cVel" type="number" inputmode="decimal" value="18"></div>
+      <div><label for="cEf">Eficiência de campo (%)</label><input id="cEf" type="number" inputmode="decimal" value="70"></div>
+    </div>
+    <div class="grid" style="margin-top:12px" id="calcOut"></div>
+    <p class="note" style="margin-top:12px">Caixa DS 60: 5,66 m³ nivelada. Faixa de 36 m. O erro evitado deve vir do teste de bandejas do próprio cliente.</p>
+  </section>
+
+  <!-- ===================== CONFIG ===================== -->
+  <section id="cfg" role="tabpanel" hidden>
+    <p class="eyebrow">Configuração</p>
+    <h2>IA gratuita: Google Gemini</h2>
+    <ol class="note" style="font-size:15px;color:var(--ink)">
+      <li>Entre em <a href="https://aistudio.google.com/apikey" target="_blank" rel="noopener">aistudio.google.com/apikey</a> com uma conta Google.</li>
+      <li>Clique em <b>Create API key</b> e copie a chave.</li>
+      <li>Cole abaixo e salve. A chave fica só neste navegador.</li>
+    </ol>
+    <div class="grid">
+      <div><label for="apiKey">Chave da API Gemini (opcional se a chave estiver guardada no Apps Script)</label><input id="apiKey" type="password" placeholder="AIza..." autocomplete="off"></div>
+      <div><label for="model">Modelo</label><select id="model">
+        <option value="gemini-flash-lite-latest">gemini-flash-lite-latest (mais barato)</option>
+        <option value="gemini-flash-latest">gemini-flash-latest (melhor qualidade)</option>
+      </select></div>
+    </div>
+    <div class="grid" style="margin-top:12px"><div><label for="vozTipo">Voz do produtor</label><select id="vozTipo">
+        <option value="azure">Natural · voz da Microsoft (recomendada)</option>
+        <option value="ia">Natural · voz da IA do Gemini (com sotaque e emoção)</option>
+        <option value="nav">Do navegador · grátis, mais robótica</option>
+      </select></div><div style="align-self:end"><button class="btn sec" id="btnTestaVoz" type="button">Ouvir exemplo</button></div></div>
+    <div class="row"><button class="btn" id="btnSave">Salvar</button><button class="btn sec" id="btnTest">Testar conexão</button><span class="note" id="cfgStatus"></span></div>
+    <div class="card" style="margin-top:20px">
+      <h3>Teste em grupo: arquivo da turma</h3>
+      <p class="note" style="margin:0 0 8px">Ao terminar a avaliação, a imagem do resultado de cada grupo vai sozinha para a pasta da turma no Drive. O botão de baixar a imagem fica como reserva.</p>
+      <label for="envioUrl">Link do envio automático (Apps Script)</label>
+      <input id="envioUrl" placeholder="https://script.google.com/macros/s/.../exec">
+      <div class="row"><button class="btn sec" id="btnTestaEnvio">Testar envio</button><span class="note" id="envioStatus"></span></div>
+      <input id="formLink" type="hidden"><p id="formStatus" hidden></p>
+      <div class="grid" style="margin-top:10px"><div><label for="turmaLimite">Perguntas por visita no teste</label><select id="turmaLimite"><option value="14">14</option><option value="20" selected>20</option></select></div></div>
+      <label for="urlApp" style="margin-top:10px">Endereço do app publicado</label>
+      <input id="urlApp" placeholder="https://...github.io/.../visita/">
+      <div class="row"><button class="btn" id="btnLinkTurma" type="button">Copiar link da turma</button><button class="btn sec" id="btnArquivoTurma">Baixar arquivo da turma</button></div>
+      <input id="linkTurma" readonly hidden style="margin-top:6px;font-size:12px">
+      <p class="note" style="margin:6px 0 0">O <b>link da turma</b> é o jeito recomendado: abre o app publicado já configurado, e o navegador lembra a permissão do microfone. O arquivo da turma continua como reserva.</p>
+      <p class="note" style="margin:8px 0 0">O arquivo da turma já vem com a chave da IA e o link do envio, abre direto no jogo e esconde o guia de argumentos e esta configuração. Como a chave vai dentro do arquivo, use uma chave criada só para o evento e apague depois.</p>
+    </div>
+    <p class="note" style="margin-top:16px">O plano gratuito do Gemini tem limite de pedidos por minuto e por dia; para testes e treino é suficiente. No plano gratuito o Google pode usar o conteúdo para melhorar os modelos: não coloque dados sensíveis de clientes nas conversas.</p>
+  </section>
+</main>
+
+<script>
+(function(){
+'use strict';
+/* link da turma: a configuração (chave, envio, voz) vem depois do # e não fica gravada no site */
+const URL_APP_PADRAO = 'https://hpsmatheus-afk.github.io/hpsmatheus/visita/';
+const b64url = t => btoa(unescape(encodeURIComponent(t))).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,'');
+const deB64url = t => decodeURIComponent(escape(atob(t.replace(/-/g,'+').replace(/_/g,'/'))));
+try { const m = location.hash.match(/[#&]t=([^&]+)/); if (m && !window.TURMA) window.TURMA = JSON.parse(deB64url(m[1])); } catch(e){}
+const ORIGINAL = (() => { const d = document.documentElement.cloneNode(true); const c = d.querySelector('#turma-cfg'); if (c) c.remove(); return '<!DOCTYPE html>\n' + d.outerHTML; })();
+const $ = id => document.getElementById(id);
+
+/* ========================= BASE DE CONHECIMENTO =========================
+   Só dados validados. Editar aqui para atualizar o app.                 */
+const KB = {
+  produto: {
+    nome: '400R DN com caixa New Leader DS 60',
+    rede: ['Garantia John Deere pela rede de concessionárias', 'Suporte técnico DTAC/CCMS', 'Peças e manuais na concessionária (Parts ADVISOR e Service ADVISOR)', 'Entrega técnica feita pelo concessionário', 'Financiamento Banco John Deere (condições a confirmar)'],
+    familia: ['Mesmo chassi, cabine e motor dos pulverizadores John Deere 430R e 440R (que aplicam defensivo líquido); o 400R DN é a versão distribuidora de fertilizante sólido', 'Monitor G5Plus, AutoTrac, HMS e JDLink', 'Velocidade de até 40 km/h', 'Motor John Deere 6,8 L de 300 cv com Command Drive', 'Tanque de diesel de 565 L', 'Vão livre de 1,70 m; bitola de 3,15 a 3,88 m', 'Balança integrada: ajusta a taxa conforme a densidade do produto, relatórios no Operations Center'],
+    caixa: ['Caixa de 5,66 m³ nivelada, em aço inox 304', 'Disco G4 New Leader com kit de 36 m de fábrica: distribuição uniforme mesmo com vento', 'Taxa fixa ou variável', 'Divisor de declive: fluxo equilibrado em terreno inclinado', 'Meia seção hidráulica: corta um lado em bordadura, curso d’água e talhão irregular', 'Esteira proporcional à velocidade: dose constante', 'Comporta traseira parafusada; motor do disco com luva do eixo em inox', 'Carregamento lateral, caixa mais larga e baixa', 'Lubrificador elétrico da esteira e engraxamento remoto', 'Fabricada no Brasil (Indaiatuba, SP)'],
+    limites: ['Não aplica calcário nem gesso', 'Duas seções (meia seção), não 12 ou 16', 'CV% de referência na casa de 15 a 20%: nunca prometer abaixo disso']
+  },
+  concorrentes: {
+    stara: { nome:'Stara Hércules 6.0 / 9.0', forca:'Pioneira e líder do segmento; caixa de até 9.000 kg no 9.0; base instalada grande',
+      ganhamos:['Velocidade de até 40 km/h','Vão livre de 1,70 m','Balança integrada e Operations Center','Rede John Deere: peças, técnicos, DTAC e garantia'],
+      frase:'Caixa grande não atende na safra. Quem atende é a rede.' },
+    jacto: { nome:'Jacto Uniport 5030 NPK', forca:'Faixa de 50 m, 12 seções, máquina mais leve (8.430 kg vazia)',
+      ganhamos:['Motor de 300 cv contra 243 cv','Vão livre de 1,70 m contra 1,50 m; bitola até 3,88 m contra 3,15 m','Disco G4: 36 m uniformes, mesmo com vento','Rede John Deere'],
+      frase:'Faixa larga sem uniformidade é adubo no lugar errado. Peça o CV% na faixa toda.' },
+    imperador: { nome:'Stara Imperador 3.0', forca:'Pulveriza e distribui na mesma máquina',
+      ganhamos:['Máquina dedicada à distribuição','Caixa em inox 304 feita para fertilizante','Divisor de declive','Rede John Deere'],
+      frase:'Uma máquina para cada trabalho, cada uma no seu melhor.' },
+    arrasto: { nome:'Lançador de arrasto', forca:'Ticket baixo, usa o trator que o cliente já tem',
+      ganhamos:['Até 40 km/h','Dose proporcional à velocidade e balança integrada','Trator livre para o plantio','Teste de bandejas lado a lado para comparar'],
+      frase:'Resolve no CV% e na velocidade? Vamos medir lado a lado.' },
+    terceiro: { nome:'Terceirização ou usado', forca:'Sem investimento ou ticket menor',
+      ganhamos:['Controle da janela de cobertura','Qualidade de aplicação medida','Garantia e rede John Deere'],
+      frase:'Quem garante a dose e o dia certo? Com máquina própria, ele controla os dois.' }
+  },
+  perfis: {
+    grande: { nome:'Grande produtor de grãos', dor:'Área grande, janela curta, adubo caro', pilares:['rede','janela','qualidade'] },
+    prestador: { nome:'Prestador de serviço', dor:'Vender ha/dia com qualidade comprovada', pilares:['qualidade','janela','rede'] },
+    frota: { nome:'Cliente que já tem pulverizador 430R/440R', dor:'Já conhece a plataforma e a loja', pilares:['familia','rede','qualidade'] },
+    arrastoU: { nome:'Usuário de lançador de arrasto', dor:'Erro de dose e trator ocupado no plantio', pilares:['qualidade','janela','rede'] }
+  },
+  spin: {
+    rede: { nome:'Rede John Deere',
+      S:'Hoje, quem faz a manutenção do seu distribuidor?', P:'Já ficou parado na safra esperando peça ou técnico?',
+      I:'Quantos dias foram? Quantos hectares ficaram sem cobertura? Quanto isso custou?',
+      N:'Se o atendimento do distribuidor estivesse na mesma loja que já cuida do seu pulverizador John Deere, o que mudaria?' },
+    familia: { nome:'Família 400R',
+      S:'Quais máquinas você tem hoje? Já tem pulverizador John Deere 430R ou 440R?', P:'Seu operador de pulverizador e o de distribuidor trabalham com monitores e marcas diferentes?',
+      I:'Quanto tempo você perde treinando operador e mantendo peças de marcas diferentes?',
+      N:'Quanto vale ter a mesma cabine, o mesmo monitor e a mesma oficina no pulverizador e no distribuidor?' },
+    qualidade: { nome:'Qualidade de distribuição',
+      S:'Que produtos você aplica a lanço, e em que dose?', P:'Já viu faixa amarela ou desuniforme na lavoura depois da adubação?',
+      I:'Se parte da dose caiu no lugar errado, quanto adubo foi embora? E de produtividade?',
+      N:'Se a gente medisse isso na sua fazenda, com o teste de bandejas, ajudaria na sua decisão?' },
+    janela: { nome:'Janela operacional',
+      S:'Quantos dias você leva para fazer a cobertura de ureia?', P:'Já atrasou por falta de máquina ou de prestador?',
+      I:'O que acontece com a ureia aplicada fora da janela? E com o milho?',
+      N:'Uma máquina que anda até 40 km/h resolveria esse gargalo?' }
+  },
+  glossario: 'TERMOS: O 400R DN é um DISTRIBUIDOR autopropelido de fertilizante sólido granulado, aplicado a lanço (caixa, esteira, comporta, discos, faixa de 36 m, kg/ha). PULVERIZADOR é outra máquina: aplica defensivo líquido com barra e bicos (430R e 440R). Nunca chame o distribuidor de pulverizador, nunca fale em barra, bico, calda ou defensivo ao falar do distribuidor, e nunca troque adubação por pulverização. O produtor conhece bem a diferença e usa os termos corretos: distribuidor, adubação a lanço, cobertura de ureia, caixa, discos, faixa.',
+  objecoes: {
+    nenhuma: { txt:'(nenhuma ainda)', resp:'Comece pelas perguntas de Situação e Problema. Não fale da máquina antes de uma pergunta de Implicação.' },
+    caro: { txt:'“É caro.”', resp:'Compare com o adubo: cada 1% de erro vale R$ [conta do cliente] por safra. Faça a conta junto com ele na calculadora.' },
+    caixa: { txt:'“A Stara tem caixa maior.”', resp:'Caixa maior não aplica mais rápido. O 400R DN anda até 40 km/h, abastece pela lateral e tem a rede John Deere por trás.' },
+    secoes: { txt:'“Só tem 2 seções.”', resp:'A meia seção hidráulica corta um lado na bordadura, curso d’água e talhão irregular, onde está a maior sobreposição.' },
+    faixa: { txt:'“O Uniport faz 50 m.”', resp:'36 m uniformes, mesmo com vento, valem mais que faixa larga irregular. Peça o CV% na faixa toda.' },
+    manual: { txt:'“A regulagem é manual.”', resp:'A dose é eletrônica (esteira proporcional e balança). O ajuste do padrão é mecânico: simples, robusto e sem sensor para falhar no campo.' },
+    lancador: { txt:'“Meu lançador resolve.”', resp:'Resolve no CV% e na velocidade? Proponha um teste de bandejas lado a lado.' },
+    terceiro: { txt:'“Prefiro terceirizar.”', resp:'Quem garante a dose e o dia certo? Com máquina própria ele controla os dois.' },
+    quebra: { txt:'“E se quebrar na safra?”', resp:'Garantia, peças e DTAC John Deere, na loja que ele já conhece.' },
+    calcario: { txt:'“Preciso aplicar calcário também.”', resp:'O 400R DN é dedicado a fertilizante granulado e não aplica calcário nem gesso. Seja transparente e foque no que ele aplica mais: adubação de base e cobertura.' },
+    credito: { txt:'“O crédito está difícil.”', resp:'Mostre a conta de retorno pelo adubo economizado e apresente as condições do Banco John Deere (confirmar com a concessionária).' }
+  },
+  personas: {
+    A: { nome:'A · 8.000 ha no MT, frota Stara', fazenda:'Fazenda Santa Luzia, Sorriso (MT)', interesse:25,
+      abertura:'Bom dia. Olha, tô com pouco tempo. Meu Hércules atende bem, viu.',
+      frota:'Distribuidor autopropelido Stara Hércules 6.0 (2019), plantadeiras e tratores de várias marcas, colheitadeiras John Deere',
+      historico:'Compra colheitadeira e peças na concessionária. Nunca comprou máquina de adubação com a gente.',
+      objetivo:'Descobrir como ele faz a cobertura de ureia e conseguir marcar um teste de bandejas.',
+      perfil:'Produtor de soja e milho em Sorriso (MT), 8.000 ha, frota Stara (Hércules 6.0), desconfiado e direto. Valoriza produtividade e não gosta de perder tempo.',
+      dor:'Na cobertura de 2025 o Hércules ficou 4 dias parado esperando uma peça que veio de longe; cerca de 900 ha de milho receberam ureia atrasada e ele acha que perdeu produtividade.' },
+    B: { nome:'B · 2.500 ha no PR, lançador de arrasto', fazenda:'Sítio Boa Vista, Castro (PR)', interesse:35,
+      abertura:'E aí, tudo bem? Pois é, meu lançador resolve o serviço, não sei se preciso de outra coisa.',
+      frota:'Lançador de arrasto de 3.000 kg puxado por trator de 180 cv, plantadeira de 13 linhas',
+      historico:'Cliente de trator John Deere. Comprou um trator 6M há dois anos.',
+      objetivo:'Mostrar o custo do adubo mal distribuído e oferecer um teste de bandejas lado a lado.',
+      perfil:'Produtor em Castro (PR), 2.500 ha de soja, milho e trigo, terreno com declive, usa lançador de arrasto puxado por trator. Econômico e cauteloso.',
+      dor:'Aparecem faixas amarelas no milho depois da adubação, mais forte nas áreas inclinadas; ele nunca mediu a faixa nem o CV% do lançador e desconfia que está jogando adubo fora.' },
+    C: { nome:'C · Prestador de serviço em GO', fazenda:'Escritório da AgroServ, Rio Verde (GO)', interesse:30,
+      abertura:'Opa. Vou ser sincero: preciso de preço baixo, meu negócio é margem.',
+      frota:'Dois distribuidores autopropelidos usados (um Hércules e um Uniport antigo), caminhões de apoio',
+      historico:'Nunca comprou na concessionária. Chegou por indicação de um cliente John Deere.',
+      objetivo:'Entender a operação dele e mostrar ganho em ha/dia e qualidade comprovada.',
+      perfil:'Prestador de serviço de adubação a lanço em Rio Verde (GO), atende 6 clientes, cobra por hectare. Pragmático, focado em custo e ha/dia.',
+      dor:'Perdeu um contrato grande na safra passada porque atrasou a cobertura de um cliente: a máquina não deu conta da janela e um cliente reclamou da faixa desuniforme.' },
+    D: { nome:'D · 6.000 ha em MG, já tem 440R', fazenda:'Fazenda Rio Preto, Unaí (MG)', interesse:40,
+      abertura:'Oi. Já tenho John Deere aqui, mas vou cotar a Jacto também, tá?',
+      frota:'Pulverizador John Deere 440R, tratores John Deere, distribuidor de arrasto antigo e um terceirizado na cobertura',
+      historico:'Cliente forte: comprou o pulverizador 440R em 2025. Usa a oficina da concessionária.',
+      objetivo:'Trazer a adubação para dentro da família 400R e não perder a venda para a Jacto.',
+      perfil:'Gerente de máquinas de uma fazenda em Unaí (MG), 6.000 ha, já tem pulverizador 440R e tratores John Deere. Técnico, compara ficha técnica.',
+      dor:'Mantém oficina, estoque de peças e treinamento de operadores para três marcas diferentes; reclama do custo e do retrabalho, e um operador já errou regulagem num equipamento que não conhecia.' }
+  },
+  epocas: {
+    out: { nome:'Outubro · plantio da soja', ctx:'Plantio da soja a todo vapor. O produtor está ocupado e pensa em potássio antecipado a lanço para liberar a plantadeira.' },
+    dez: { nome:'Dezembro · cobertura do milho', ctx:'Janela da cobertura de ureia no milho. Qualquer dia parado pesa. Ureia cara neste ano.' },
+    fev: { nome:'Fevereiro · colheita e safrinha', ctx:'Colheita da soja e plantio do milho safrinha ao mesmo tempo. Falta máquina e operador.' },
+    jul: { nome:'Julho · entressafra', ctx:'Entressafra: época de planejar a próxima safra e negociar compras, mas o crédito está mais difícil e o banco pede garantia.' }
+  },
+  eventos: [
+    { icon:'📱', demo:'(desliga o telefone) Era o operador, a máquina de adubo parou lá na lavoura.', txt:'O celular do produtor toca. É o operador avisando que a máquina de adubo parou na lavoura.', ia:'Seu operador acabou de ligar avisando que a máquina de adubo parou na lavoura. Reaja a isso na próxima fala e fique mais sensível ao tema de máquina parada e atendimento.' },
+    { icon:'👷', demo:'Esse aqui é o meu gerente de máquinas, ele cuida da oficina.', txt:'O gerente de máquinas da fazenda chega e entra na conversa. Ele quer saber de peças e manutenção.', ia:'O gerente de máquinas da fazenda chegou e entrou na conversa. Na próxima fala, mencione que ele está ali e que se preocupa com peças, manutenção e treinamento de operador.' },
+    { icon:'📄', demo:'Ah, e o vendedor da Stara passou aqui ontem com proposta de caixa maior, viu.', txt:'O produtor comenta que o vendedor da Stara passou ontem com uma proposta.', ia:'Na próxima fala, comente que o vendedor da Stara passou ontem com proposta de distribuidor com caixa maior. Use isso para pressionar o vendedor.' },
+    { icon:'🌧️', clima:'chuva', demo:'Olha essa chuva... se continuar, a janela da adubação aperta.', txt:'Começa a chover forte. O produtor olha para o céu preocupado com a janela da adubação.', ia:'Começou a chover forte. Na próxima fala, mostre preocupação com a janela da adubação e com quantos dias vai conseguir trabalhar.' },
+    { icon:'🏦', demo:'(olha o celular) Mensagem do banco sobre o limite. Dinheiro tá curto esse ano.', txt:'O produtor recebe uma mensagem do banco sobre o limite de crédito.', ia:'Você acabou de receber mensagem do banco sobre o limite de crédito. Na próxima fala, mostre preocupação com dinheiro e com o retorno do investimento.' }
+  ]
+};
+
+/* ========================= ABAS ========================= */
+document.querySelectorAll('.tab').forEach(t => t.addEventListener('click', () => {
+  document.querySelectorAll('.tab').forEach(x => x.setAttribute('aria-selected', String(x === t)));
+  document.querySelectorAll('main > section').forEach(s => s.hidden = s.id !== t.dataset.tab);
+}));
+
+/* ========================= GUIA ========================= */
+function fill(sel, obj, label){ sel.innerHTML = Object.entries(obj).map(([k,v]) => `<option value="${k}">${esc(label(v))}</option>`).join(''); }
+const esc = s => String(s).replace(/[&<>"']/g, m => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m]));
+fill($('selComp'), KB.concorrentes, v => v.nome);
+fill($('selPerf'), KB.perfis, v => v.nome);
+fill($('selObj'), KB.objecoes, v => v.txt);
+
+function renderGuia(){
+  const c = KB.concorrentes[$('selComp').value], p = KB.perfis[$('selPerf').value], o = KB.objecoes[$('selObj').value];
+  let h = '';
+  h += `<div class="card hl"><h3>Escada SPIN · regra de ouro</h3><p style="margin:0"><b>S</b>ituação → <b>P</b>roblema → <b>I</b>mplicação → <b>N</b>ecessidade. Não fale da máquina antes de uma pergunta de Implicação. Quem tem que dizer o valor da solução é o cliente.</p></div>`;
+  h += `<div class="card"><h3>O cliente</h3><p style="margin:0"><span class="tag">Dor provável</span>${esc(p.dor)}</p><p style="margin:6px 0 0"><span class="tag">Ordem dos pilares</span>${p.pilares.map(k=>esc(KB.spin[k].nome)).join(' → ')}</p></div>`;
+  p.pilares.forEach((key, i) => {
+    const pil = KB.spin[key];
+    h += `<div class="card"><h3>${i+1}º pilar · ${esc(pil.nome)}</h3><div class="spin">`;
+    ['S','P','I','N'].forEach(k => { h += `<b>${k}</b><span>${esc(pil[k])}</span>`; });
+    h += `</div></div>`;
+  });
+  h += `<div class="card"><h3>${esc(c.nome)}</h3><p style="margin:0 0 6px"><span class="tag">Força dele</span>${esc(c.forca)}</p><p style="margin:0 0 4px"><b>Onde o 400R DN ganha:</b></p><ul>${c.ganhamos.map(x=>`<li>${esc(x)}</li>`).join('')}</ul></div>`;
+  h += `<div class="card hl"><h3>Frase-chave</h3><p style="margin:0;font-weight:700;color:var(--red)">${esc(c.frase)}</p></div>`;
+  if ($('selObj').value !== 'nenhuma') h += `<div class="card hl"><h3>Resposta para ${esc(o.txt)}</h3><p style="margin:0">${esc(o.resp)}</p></div>`;
+  h += `<div class="card"><h3>Lembre sempre</h3><ul>${KB.produto.limites.map(x=>`<li>${esc(x)}</li>`).join('')}</ul></div>`;
+  $('guiaOut').innerHTML = h;
+}
+['selComp','selPerf','selObj'].forEach(id => $(id).addEventListener('change', renderGuia));
+renderGuia();
+
+/* ========================= IA (GEMINI) ========================= */
+const S = { key:'', model:'gemini-flash-lite-latest' };
+try { Object.assign(S, JSON.parse(localStorage.getItem('argds60') || '{}')); } catch(e){}
+$('apiKey').value = S.key; $('model').value = S.model;
+const updBanner = () => { $('keyBanner').hidden = temIA(); };
+updBanner();
+$('btnSave').onclick = () => {
+  S.key = $('apiKey').value.trim(); S.model = $('model').value;
+  try { localStorage.setItem('argds60', JSON.stringify(S)); } catch(e){}
+  $('cfgStatus').textContent = 'Salvo.'; updBanner();
+};
+
+/* chamada à IA com nova tentativa automática: se o modelo estiver ocupado (503/500/429),
+   espera um pouco e tenta de novo, passando para outro modelo do Gemini */
+const MODELOS_RESERVA = ['gemini-flash-lite-latest','gemini-flash-latest'];
+const espera = ms => new Promise(res => setTimeout(res, ms));
+/* Acesso ao Gemini. Com chave neste navegador, chama direto. Sem chave, passa pelo Apps Script da
+   planilha, que guarda a chave do Google (Propriedades do script → GEMINI_KEY): ninguém precisa digitar. */
+function temIA(){ return !!S.key || !!S.envio; }
+async function chamaGemini(caminho, corpo){
+  if (S.key){
+    const url = `https://generativelanguage.googleapis.com/v1beta/${caminho}${caminho.includes('?') ? '&' : '?'}key=${encodeURIComponent(S.key)}`;
+    return corpo ? fetch(url, { method:'POST', headers:{'Content-Type':'application/json'}, body: JSON.stringify(corpo) }) : fetch(url);
+  }
+  if (!S.envio) throw new Error('sem chave');
+  const r = await fetch(S.envio, { method:'POST', body: JSON.stringify({ token: ENVIO_TOKEN, acao:'ia', caminho, corpo: corpo || null }) });
+  const d = await r.json();
+  if (typeof d.status !== 'number'){
+    const msg = d.erro === 'token' ? 'código do script não confere' : 'o Apps Script da planilha ainda não tem a versão que guarda a chave do Gemini';
+    return { ok:false, status:412, json: async () => ({ error:{ message: msg } }), text: async () => msg };
+  }
+  return { ok: d.status >= 200 && d.status < 300, status: d.status, json: async () => JSON.parse(d.corpo), text: async () => d.corpo };
+}
+/* motivo legível de um erro do Google ou do script */
+function motivoErro(t){ try { const d = JSON.parse(t); return (d.error && (d.error.message || d.error.status)) || t; } catch(e){ return String(t || '').slice(0, 200); } }
+function caminhoIA(){ return S.key ? 'chave deste navegador' : 'Apps Script da planilha'; }
+/* o que o modelo atual não aceita: descoberto no primeiro erro e lembrado na sessão */
+const ADAPTA = { semPensamento:false, schemaNoTexto:false, semMime:false };
+/* junta mensagens seguidas do mesmo lado da conversa (alguns modelos recusam) */
+function mesclarPapeis(contents){
+  const out = [];
+  contents.forEach(c => {
+    const soTexto = (c.parts || []).every(p => typeof p.text === 'string');
+    const ult = out[out.length - 1];
+    if (!soTexto){ out.push(c); return; }                 // áudio ou imagem: não mexe
+    const txt = c.parts.map(p => p.text).join('\n\n');
+    if (ult && ult.role === c.role && ult.__texto){ ult.parts[0].text += '\n\n' + txt; }
+    else out.push({ role:c.role, parts:[{ text: txt }], __texto:true });
+  });
+  out.forEach(c => delete c.__texto);
+  return out;
+}
+function schemaParaTexto(body, schema){
+  const base = body.systemInstruction ? body.systemInstruction.parts[0].text + '\n\n' : '';
+  body.systemInstruction = { parts:[{ text: base + 'FORMATO DA RESPOSTA: responda SOMENTE com um objeto JSON válido, sem texto antes ou depois, seguindo este esquema (campos em "required" são obrigatórios; em "enum", use só os valores listados): ' + JSON.stringify(schema) }] };
+  delete body.generationConfig.responseSchema;
+}
+async function gemini({ system, contents, json=false, schema=null, temperature=0.7, rapido=false }){
+  if (!temIA()) throw new Error('Configure a chave da API na aba Configurar IA.');
+  const body = { contents: mesclarPapeis(contents), generationConfig:{ temperature } };
+  if (system) body.systemInstruction = { parts:[{ text: system }] };
+  if (json){ if (!ADAPTA.semMime) body.generationConfig.responseMimeType = 'application/json'; if (schema){ if (ADAPTA.schemaNoTexto) schemaParaTexto(body, schema); else body.generationConfig.responseSchema = schema; } }
+  if (rapido && !ADAPTA.semPensamento) body.generationConfig.thinkingConfig = { thinkingBudget: 0 };   // fala do produtor: sem "raciocínio", resposta mais rápida
+  /* tenta de novo só quando faz sentido (sobrecarga, conexão); erro de configuração aparece na hora, com o motivo */
+  const modelos = [...new Set([S.model, ...MODELOS_RESERVA])];
+  const pausas = [1200, 2500, 4000];
+  let ultimo = '', detalhe = '', tentativas = 0;
+  for (let i = 0; i < modelos.length && tentativas < 4; ){
+    let r;
+    try { r = await chamaGemini(`models/${encodeURIComponent(modelos[i])}:generateContent`, body); }
+    catch(e){ ultimo = 'sem conexão'; detalhe = 'sem conexão com a internet ou com o script'; await espera(pausas[Math.min(tentativas++, 2)]); continue; }
+    if (!r.ok){
+      const t = await r.text(), motivo = motivoErro(t);
+      if (r.status === 412) throw new Error('A IA não está configurada: ' + t + '. Atualize o script ou coloque a chave em Configurar IA.');
+      if (r.status === 400 && body.generationConfig.thinkingConfig && (/thinking/i.test(t) || /invalid argument/i.test(motivo))){ delete body.generationConfig.thinkingConfig; ADAPTA.semPensamento = true; continue; }
+      if (r.status === 400 && body.generationConfig.responseSchema && /invalid argument|schema|enum|response_?schema/i.test(motivo)){ schemaParaTexto(body, body.generationConfig.responseSchema); ADAPTA.schemaNoTexto = true; continue; }
+      if (r.status === 400 && body.generationConfig.responseMimeType && /invalid argument|mime/i.test(motivo)){ delete body.generationConfig.responseMimeType; ADAPTA.semMime = true; continue; }
+      if (/chave do Gemini não está guardada/i.test(motivo)) throw new Error('A chave do Gemini não está guardada no Apps Script. No script, vá em Configurações do projeto → Propriedades do script e adicione GEMINI_KEY com a sua chave; depois publique uma nova versão.');
+      if (/API key not valid|API_KEY_INVALID|invalid api key/i.test(motivo)) throw new Error(`A chave do Gemini é inválida (${caminhoIA()}). Confira a chave.`);
+      if (r.status === 401 || r.status === 403) throw new Error(`A chave do Gemini não tem permissão (${caminhoIA()}): ${motivo}`);
+      if (r.status === 400 && !/model/i.test(motivo)) throw new Error(`O Google recusou o pedido (${caminhoIA()}): ${motivo}`);
+      if (r.status === 404 || (r.status === 400 && /model/i.test(motivo))){ ultimo = 'modelo'; detalhe = `modelo ${modelos[i]} indisponível: ${motivo}`; i++; continue; }
+      ultimo = r.status === 429 ? 'limite de uso' : 'IA ocupada'; detalhe = motivo;
+      await espera(pausas[Math.min(tentativas++, 2)]);
+      if (tentativas % 2 === 0) i = Math.min(i + 1, modelos.length - 1);   // sobrecarga persistente: tenta o outro modelo
+      continue;
+    }
+    const d = await r.json();
+    const text = d.candidates?.[0]?.content?.parts?.map(p => p.text || '').join('') || '';
+    if (!text){ ultimo = 'resposta vazia'; detalhe = d.promptFeedback?.blockReason ? 'resposta bloqueada pelo filtro do Google' : 'a IA não devolveu texto'; tentativas++; continue; }
+    if (!json) return text;
+    try { return JSON.parse(text.trim().replace(/^```(?:json)?\s*/i, '').replace(/\s*```$/, '')); } catch(e){ ultimo = 'resposta incompleta'; detalhe = 'a IA devolveu uma resposta incompleta'; tentativas++; continue; }
+  }
+  if (ultimo === 'limite de uso') throw new Error('Limite de uso da chave do Gemini atingido. Espere um minuto e tente de novo: nada da visita foi perdido.');
+  if (ultimo === 'IA ocupada') throw new Error('A IA do Google está sobrecarregada agora. Espere alguns segundos e tente de novo: nada da visita foi perdido. (' + detalhe + ')');
+  throw new Error('A IA não respondeu: ' + (detalhe || ultimo || 'motivo desconhecido') + '. Nada da visita foi perdido; tente de novo.');
+}
+
+$('btnTest').onclick = async () => {
+  S.key = $('apiKey').value.trim(); S.model = $('model').value;
+  $('cfgStatus').textContent = 'Testando...';
+  S.envio = $('envioUrl') ? ($('envioUrl').value.trim() || S.envio) : S.envio;
+  $('cfgStatus').textContent = `Testando pelo ${caminhoIA()}...`;
+  try { await gemini({ contents:[{ role:'user', parts:[{ text:'Responda apenas: ok' }] }], temperature:0 }); $('cfgStatus').textContent = `Conexão funcionando, pelo ${caminhoIA()} (modelo ${S.model}).`; }
+  catch(e){ $('cfgStatus').textContent = `Pelo ${caminhoIA()}: ${e.message}`; }
+};
+
+function busy(btn, on, label){
+  btn.disabled = on;
+  if (on){ btn.dataset.l = btn.textContent; btn.innerHTML = `<span class="spinner"></span>${label||'Aguarde'}`; }
+  else btn.textContent = btn.dataset.l || btn.textContent;
+}
+
+/* ---------- Roteiro personalizado ---------- */
+$('btnPitch').onclick = async () => {
+  const c = KB.concorrentes[$('selComp').value], p = KB.perfis[$('selPerf').value], o = KB.objecoes[$('selObj').value];
+  const system = `Você é um especialista de produto da New Leader Brasil treinando vendedores da rede John Deere. Escreva em português do Brasil, frases curtas, sem travessão.
+Use SOMENTE os fatos da base abaixo. Nunca invente números, preços ou especificações. Nunca prometa CV% abaixo de 15%. Se algo não estiver na base, não use.
+${KB.glossario}
+BASE: ${JSON.stringify({produto:KB.produto, concorrente:c, perfil:p, objecao:o})}`;
+  const user = `Monte um roteiro de visita para o vendedor, em no máximo 180 palavras, com estes blocos:
+1) Situação: 1 pergunta.
+2) Problema: 1 pergunta.
+3) Implicação: 2 perguntas.
+4) Necessidade: 1 pergunta.
+5) Argumento: 3 pontos curtos ligados à dor do cliente (rede John Deere, família 400R, caixa New Leader).
+${$('selObj').value!=='nenhuma' ? '6) Resposta à objeção: 2 frases.' : ''}
+Contexto extra do cliente: ${$('ctxExtra').value.trim() || 'nenhum'}`;
+  busy($('btnPitch'), true, 'Gerando');
+  $('pitchStatus').textContent = '';
+  try { $('pitchOut').textContent = await gemini({ system, contents:[{ role:'user', parts:[{ text:user }] }], temperature:0.6 }); }
+  catch(e){ $('pitchStatus').textContent = e.message; }
+  busy($('btnPitch'), false);
+};
+
+/* ========================= ILUSTRAÇÕES (estilo técnico) ========================= */
+const ART = {
+  ceu:  { out:['#B7CFDF','#EDF2F4'], dez:['#9DBFD8','#E6EEF2'], fev:['#D9C29A','#F2EADB'], jul:['#CDD3D7','#EFF1F1'], chuva:['#7F8B94','#BFC6CB'] },
+  solo: { out:['#7A5A41','#5E4433'], dez:['#4E6B34','#3B5228'], fev:['#B99A52','#9C7F3E'], jul:['#A89470','#8C7A5A'] },
+  linha:{ out:'#93A86A', dez:'#6E8F45', fev:'#D8BC6E', jul:'#BFAE88' }
+};
+function humor(v){ return v >= 80 ? 'animado' : v >= 60 ? 'interessado' : v >= 30 ? 'desconfiado' : 'impaciente'; }
+const HUMOR_TXT = { impaciente:'Impaciente', desconfiado:'Desconfiado', interessado:'Interessado', animado:'Comprador' };
+const HUMOR_COR = { impaciente:'#A71D21', desconfiado:'#C98A1B', interessado:'#6E8F45', animado:'#2F6B4F' };
+
+const ICO = {
+  fone:'<path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/>',
+  pessoa:'<circle cx="9" cy="7" r="4"/><path d="M3 21v-2a4 4 0 0 1 4-4h4a4 4 0 0 1 4 4v2"/><path d="M19 8v6M16 11h6"/>',
+  doc:'<path d="M14 3H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9z"/><path d="M14 3v6h6M8 13h8M8 17h6"/>',
+  chuva:'<path d="M20 15a4 4 0 0 0-2-7.5A6 6 0 0 0 6.3 9 4 4 0 0 0 7 17h11"/><path d="M8 19l-1 2M12 19l-1 2M16 19l-1 2"/>',
+  banco:'<path d="M3 21h18M3 10h18M5 6l7-3 7 3M4 10v11M20 10v11M8 14v3M12 14v3M16 14v3"/>',
+  check:'<path d="M20 6L9 17l-5-5"/>', x:'<path d="M18 6L6 18M6 6l12 12"/>'
+};
+const EVENTO_ICO = ['fone','pessoa','doc','chuva','banco'];
+const icone = (k, sz=20, cor='currentColor') => `<svg width="${sz}" height="${sz}" viewBox="0 0 24 24" fill="none" stroke="${cor}" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${ICO[k]}</svg>`;
+
+/* silhuetas técnicas de máquinas, vista lateral, sem marca (frente para a direita) */
+function pneu(cx, r){
+  let garras = '';
+  for (let i = 0; i < 16; i++){ const a = i * Math.PI / 8;
+    garras += `<line x1="${(cx + Math.cos(a)*(r-3)).toFixed(1)}" y1="${(Math.sin(a)*(r-3)).toFixed(1)}" x2="${(cx + Math.cos(a)*r).toFixed(1)}" y2="${(Math.sin(a)*r).toFixed(1)}" stroke="#15181A" stroke-width="2.4"/>`; }
+  return `<circle cx="${cx}" cy="0" r="${r}" fill="#2A2E31"/>${garras}<circle cx="${cx}" cy="0" r="${r*.5}" fill="#8D959B"/><circle cx="${cx}" cy="0" r="${r*.18}" fill="#4A5157"/>`;
+}
+function maquina(tipo, x, y, s=1){
+  const sombra = (w, cx) => `<ellipse cx="${cx}" cy="17" rx="${w}" ry="5" fill="#000" opacity=".22"/>`;
+  if (tipo === 'autopropelido') return `<g transform="translate(${x},${y}) scale(${s})">
+    ${sombra(66, 46)}
+    <path d="M-4,-36 L58,-36 L52,-27 L2,-27 Z" fill="#6B7278"/>
+    <path d="M-10,-72 L66,-72 L60,-38 L-4,-38 Z" fill="#C7CCD0"/>
+    <path d="M-10,-72 L66,-72 L66,-67 L-10,-67 Z" fill="#E3E6E8"/>
+    ${[6,20,34,48].map(xx=>`<line x1="${xx}" y1="-66" x2="${xx-1}" y2="-40" stroke="#AEB4B9" stroke-width="1.2"/>`).join('')}
+    <rect x="-6" y="-38" width="66" height="6" fill="#3C4349"/>
+    <g transform="translate(-14,-26)"><ellipse rx="11" ry="3" fill="#8D959B"/><ellipse cx="0" cy="5" rx="11" ry="3" fill="#8D959B"/><line x1="0" y1="-6" x2="0" y2="6" stroke="#4A5157" stroke-width="2"/></g>
+    <rect x="58" y="-46" width="44" height="10" rx="2" fill="#3C4349"/>
+    <path d="M66,-46 L66,-84 Q66,-88 70,-88 L98,-88 Q102,-88 102,-84 L102,-46 Z" fill="#2F353A"/>
+    <path d="M70,-84 L98,-84 L98,-58 L70,-58 Z" fill="#9EB9C9"/><path d="M72,-82 L84,-82 L76,-60 L72,-60 Z" fill="#fff" opacity=".35"/>
+    <rect x="62" y="-90" width="44" height="4" rx="2" fill="#23272A"/>
+    <g stroke="#4A5157" stroke-width="2"><line x1="104" y1="-44" x2="104" y2="-12"/>${[-38,-30,-22,-14].map(yy=>`<line x1="104" y1="${yy}" x2="112" y2="${yy}"/>`).join('')}<line x1="112" y1="-44" x2="112" y2="-12"/></g>
+    <rect x="6" y="-32" width="8" height="20" fill="#3C4349"/><rect x="82" y="-36" width="8" height="24" fill="#3C4349"/>
+    ${pneu(10,20)}${pneu(86,20)}</g>`;
+  if (tipo === 'arrasto') return `<g transform="translate(${x},${y}) scale(${s})">
+    ${sombra(70, 40)}
+    <rect x="44" y="-48" width="44" height="26" rx="3" fill="#5B6268"/><rect x="60" y="-58" width="34" height="12" rx="2" fill="#4A5157"/>
+    <path d="M48,-82 L80,-82 L82,-50 L46,-50 Z" fill="#2F353A"/><path d="M52,-78 L77,-78 L78,-56 L50,-56 Z" fill="#9EB9C9"/>
+    <rect x="88" y="-40" width="18" height="16" fill="#5B6268"/>
+    ${pneu(58,22)}<circle cx="98" cy="4" r="12" fill="#2A2E31"/><circle cx="98" cy="4" r="5" fill="#8D959B"/>
+    <line x1="44" y1="-14" x2="18" y2="-14" stroke="#3C4349" stroke-width="4"/>
+    <path d="M-26,-56 L22,-56 L14,-28 L-18,-28 Z" fill="#AEB4B9"/><path d="M-26,-56 L22,-56 L22,-52 L-26,-52 Z" fill="#C7CCD0"/>
+    <rect x="-8" y="-28" width="12" height="14" fill="#4A5157"/>${pneu(-2,11)}</g>`;
+  if (tipo === 'pulverizador') return `<g transform="translate(${x},${y}) scale(${s})">
+    ${sombra(64, 44)}
+    <path d="M-2,-62 Q26,-74 54,-62 L54,-40 L-2,-40 Z" fill="#D9DCDE"/>
+    <rect x="-6" y="-40" width="66" height="6" fill="#3C4349"/>
+    <g stroke="#4A5157" stroke-width="3"><line x1="-6" y1="-56" x2="-40" y2="-56"/><line x1="-40" y1="-56" x2="-40" y2="-30"/></g>
+    <rect x="58" y="-48" width="40" height="10" rx="2" fill="#3C4349"/>
+    <path d="M64,-48 L64,-84 Q64,-88 68,-88 L94,-88 Q98,-88 98,-84 L98,-48 Z" fill="#2F353A"/><path d="M68,-84 L94,-84 L94,-60 L68,-60 Z" fill="#9EB9C9"/>
+    <rect x="6" y="-34" width="8" height="22" fill="#3C4349"/><rect x="80" y="-38" width="8" height="26" fill="#3C4349"/>
+    ${pneu(10,20)}${pneu(84,20)}</g>`;
+  return '';
+}
+const FROTA_CENA = { A:['autopropelido'], B:['arrasto'], C:['autopropelido','autopropelido'], D:['pulverizador','arrasto'] };
+
+function cenaSVG({ epoca, persona, clima }){
+  const id = 'c' + Math.random().toString(36).slice(2, 8);           // ids únicos por cena
+  const chuvoso = clima === 'chuva';
+  const ceu = ART.ceu[chuvoso ? 'chuva' : epoca], solo = ART.solo[epoca];
+  const W = 640, H = 300, hz = 138, vx = 300;
+  // faixas da lavoura alternadas, em perspectiva
+  let faixas = '';
+  for (let i = -20; i < 20; i++){
+    const x1 = vx + i * 62, x2 = vx + (i+1) * 62;
+    faixas += `<path d="M${vx},${hz} L${x1},${H} L${x2},${H} Z" fill="${i % 2 ? ART.linha[epoca] : solo[1]}" opacity="${i % 2 ? .55 : .35}"/>`;
+  }
+  // plantas em primeiro plano
+  let plantas = '';
+  if (epoca === 'dez' || epoca === 'out'){
+    const alt = epoca === 'dez' ? 26 : 8, cor = epoca === 'dez' ? '#3E6A2A' : '#6E9A3E';
+    for (let i = 0; i < 46; i++){ const px = i * 14 + (i % 3) * 3, py = H - 4 - (i % 4) * 3;
+      plantas += `<path d="M${px},${py} q-6,-${alt*0.6} -10,-${alt} M${px},${py} q2,-${alt*0.7} 1,-${alt*1.1} M${px},${py} q6,-${alt*0.5} 11,-${alt*0.8}" stroke="${cor}" stroke-width="1.6" fill="none"/>`; }
+  } else if (epoca === 'fev'){
+    for (let i = 0; i < 60; i++){ const px = i * 11, py = H - 3 - (i % 5) * 2; plantas += `<line x1="${px}" y1="${py}" x2="${px+1}" y2="${py-10}" stroke="#A9893A" stroke-width="1.4"/>`; }
+  } else {
+    for (let i = 0; i < 60; i++){ const px = i * 11, py = H - 3 - (i % 4) * 2; plantas += `<line x1="${px}" y1="${py}" x2="${px+4}" y2="${py-4}" stroke="#8C7A5A" stroke-width="1.4"/>`; }
+  }
+  const nuvens = chuvoso
+    ? `<g fill="#6E7A83" opacity=".9"><ellipse cx="120" cy="38" rx="110" ry="26"/><ellipse cx="330" cy="30" rx="150" ry="28"/><ellipse cx="560" cy="40" rx="120" ry="26"/></g>`
+    : `<g fill="#fff" opacity=".75"><ellipse cx="110" cy="44" rx="48" ry="9"/><ellipse cx="140" cy="38" rx="30" ry="8"/><ellipse cx="470" cy="30" rx="60" ry="10"/><ellipse cx="505" cy="24" rx="34" ry="8"/></g>`;
+  const arvores = `<path d="M0,${hz} ${Array.from({length:40},(_,i)=>`Q${i*16+8},${hz-9-((i*7)%10)} ${i*16+16},${hz}`).join(' ')} L640,${hz+2} L0,${hz+2} Z" fill="#41533B"/>`;
+  const sede = `<g>
+    ${[0,22].map((dx,i)=>`<g transform="translate(${60+dx},${hz-2})"><rect x="0" y="${-40+i*6}" width="18" height="${40-i*6}" fill="#B9C0C5"/>
+      ${[8,16,24,32].filter(v=>v<40-i*6).map(v=>`<line x1="0" y1="${-v}" x2="18" y2="${-v}" stroke="#9CA4AA" stroke-width=".8"/>`).join('')}
+      <path d="M-1,${-40+i*6} L9,${-50+i*6} L19,${-40+i*6} Z" fill="#9CA4AA"/></g>`).join('')}
+    <g transform="translate(108,${hz-2})"><rect x="0" y="-20" width="54" height="20" fill="#CDD2D5"/><path d="M-4,-20 L27,-31 L58,-20 Z" fill="#8E979D"/><rect x="18" y="-14" width="16" height="14" fill="#6B7278"/></g></g>`;
+  const neblina = `<rect x="0" y="${hz-14}" width="${W}" height="22" fill="${ceu[1]}" opacity=".45"/>`;
+  const maqs = (FROTA_CENA[persona] || []).map((t,i) => maquina(t, 400 + i*130, 226 - i*24, 1.05 - i*0.3)).join('');
+  const lanco = (persona === 'A' || persona === 'C')
+    ? `<g fill="#F1ECDD">${Array.from({length:60},(_,i)=>{ const a = Math.PI*(0.55 + 0.9*(i%20)/20), r = 18 + Math.floor(i/20)*22 + (i%3)*4;
+        return `<circle cx="${(386 + Math.cos(a)*r*1.8).toFixed(1)}" cy="${(202 + Math.sin(a)*r*0.35).toFixed(1)}" r="${(1.6 - Math.floor(i/20)*0.35).toFixed(2)}" opacity="${(0.85 - Math.floor(i/20)*0.25).toFixed(2)}"/>`; }).join('')}</g>` : '';
+  const chuva = chuvoso ? `<g class="chuva" stroke="#E6ECF0" stroke-width="1" opacity=".5">${Array.from({length:90},(_,i)=>`<line x1="${(i*53)%W}" y1="${(i*37)%H}" x2="${(i*53)%W-6}" y2="${(i*37)%H+16}"/>`).join('')}</g>` : '';
+  return `<svg viewBox="0 0 ${W} ${H}" preserveAspectRatio="xMidYMid meet" role="img" aria-label="Paisagem da fazenda na época da visita">
+    <defs><linearGradient id="${id}a" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${ceu[0]}"/><stop offset="1" stop-color="${ceu[1]}"/></linearGradient>
+      <linearGradient id="${id}b" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${solo[0]}"/><stop offset="1" stop-color="${solo[1]}"/></linearGradient>
+      <radialGradient id="${id}c" cx="50%" cy="40%" r="80%"><stop offset=".6" stop-color="#000" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity=".25"/></radialGradient></defs>
+    <rect width="${W}" height="${H}" fill="url(#${id}a)"/>${nuvens}
+    ${arvores}${sede}${neblina}
+    <rect y="${hz}" width="${W}" height="${H-hz}" fill="url(#${id}b)"/>${faixas}
+    ${lanco}${maqs}${plantas}${chuva}
+    <rect width="${W}" height="${H}" fill="url(#${id}c)"/>
+  </svg>`;
+}
+
+/* ========================= PRODUTOR DE FRENTE: animado, olhando para o vendedor (jogador) ========================= */
+function produtorSVG(comId = true){
+  /* ilustração realista: pele curtida de sol com luz e sombra, rugas, barba por fazer, olhos com íris,
+     camisa xadrez e chapéu de feltro. Mesmas partes e posições usadas pelas animações. */
+  const u = 'p' + Math.random().toString(36).slice(2, 8);
+  const pele = `url(#${u}pele)`, peleS = '#8E5A3C', peleL = '#D9A47C', escuro = '#1A110B';
+  const M = `fill="url(#${u}xad)" stroke="#2E3D50" stroke-width=".8" stroke-linejoin="round"`;   // manga xadrez
+  const punho = `fill="url(#${u}xadS)" stroke="#2E3D50" stroke-width=".8"`;
+  const mao = (x, y, r = 1) => `<path d="M${x-7*r},${y-8*r} Q${x-9.5*r},${y+1*r} ${x-6.5*r},${y+8.5*r} Q${x},${y+12*r} ${x+6.5*r},${y+8.5*r} Q${x+9.5*r},${y+1*r} ${x+7*r},${y-8*r} Q${x},${y-11*r} ${x-7*r},${y-8*r} Z" fill="${pele}" stroke="${peleS}" stroke-width=".7"/>
+      <path d="M${x-4*r},${y+2*r} L${x-4.4*r},${y+8*r} M${x-1*r},${y+3*r} L${x-1*r},${y+9.5*r} M${x+2.2*r},${y+3*r} L${x+2.6*r},${y+9*r} M${x+5*r},${y+2*r} L${x+5.4*r},${y+7*r}" stroke="${peleS}" stroke-width=".7" opacity=".55" fill="none"/>`;
+  const bracoCaido = lado => { const s = lado; return `<path d="M${-57*s},-142 Q${-70*s},-96 ${-67*s},-26 L${-49*s},-26 Q${-50*s},-92 ${-42*s},-136 Z" ${M}/>
+      <path d="M${-60*s},-120 Q${-64*s},-90 ${-62*s},-60" stroke="#24313F" stroke-width="1.2" opacity=".35" fill="none"/>
+      <path d="M${-67*s},-34 L${-49*s},-34 L${-49*s},-26 L${-67*s},-26 Z" ${punho}/>${mao(-58*s, -14)}`; };
+  const poses = {
+    neutro: bracoCaido(1) + bracoCaido(-1),
+    cruzado: `<path d="M-57,-142 Q-70,-112 -66,-78 L-50,-80 Q-52,-110 -42,-136 Z" ${M}/><path d="M57,-142 Q70,-112 66,-78 L50,-80 Q52,-110 42,-136 Z" ${M}/>
+      <path d="M-66,-92 Q-10,-100 50,-88 L48,-68 Q-8,-76 -64,-70 Z" ${punho}/>
+      <path d="M66,-98 Q8,-108 -48,-94 L-46,-74 Q10,-84 64,-76 Z" ${M}/><path d="M60,-96 Q10,-104 -40,-92" stroke="#24313F" stroke-width="1.2" opacity=".35" fill="none"/>${mao(-46,-86,.9)}<path d="M54,-90 q6,-4 10,2 q-2,8 -8,8 z" fill="${pele}" stroke="${peleS}" stroke-width=".7"/>`,
+    cintura: `<path d="M-57,-142 Q-76,-120 -86,-84 L-72,-78 Q-64,-110 -44,-134 Z" ${M}/><path d="M-86,-84 Q-76,-64 -58,-50 L-50,-62 Q-64,-70 -72,-82 Z" ${M}/>${mao(-52,-56,.85)}
+      <path d="M57,-142 Q76,-120 86,-84 L72,-78 Q64,-110 44,-134 Z" ${M}/><path d="M86,-84 Q76,-64 58,-50 L50,-62 Q64,-70 72,-82 Z" ${M}/>${mao(52,-56,.85)}`,
+    aberto: bracoCaido(-1) + `<path d="M-57,-142 Q-70,-112 -66,-80 L-50,-82 Q-52,-112 -42,-136 Z" ${M}/>
+      <g class="gesto"><path d="M-66,-88 Q-50,-76 -24,-80 L-24,-64 Q-54,-60 -66,-72 Z" ${M}/><path d="M-26,-82 Q-6,-88 -2,-74 Q-6,-64 -26,-64 Z" fill="${pele}" stroke="${peleS}" stroke-width=".7"/><path d="M-22,-70 q8,2 16,-2 M-20,-75 q7,1 13,-1" stroke="${peleS}" stroke-width=".8" fill="none" opacity=".6"/></g>`,
+    telefone: bracoCaido(-1) + `<path d="M-57,-142 Q-80,-128 -78,-104 L-62,-100 Q-64,-122 -44,-134 Z" ${M}/>
+      <path d="M-78,-104 Q-74,-150 -46,-196 L-34,-188 Q-58,-150 -62,-100 Z" ${M}/>
+      <rect x="-48" y="-224" width="11" height="22" rx="2.5" fill="#15191C" transform="rotate(-12 -42 -213)"/>${mao(-38,-196,.9)}`,
+    papel: `<path d="M-57,-142 Q-72,-110 -66,-84 L-50,-84 Q-52,-112 -42,-136 Z" ${M}/><path d="M-66,-90 Q-52,-74 -36,-80 L-34,-64 Q-56,-60 -66,-74 Z" ${M}/>
+      <path d="M57,-142 Q72,-110 66,-84 L50,-84 Q52,-112 42,-136 Z" ${M}/><path d="M66,-90 Q52,-74 36,-80 L34,-64 Q56,-60 66,-74 Z" ${M}/>
+      <g transform="rotate(-4 0 -90)"><rect x="-34" y="-122" width="68" height="50" rx="1.5" fill="#F2EEE5" stroke="#CFC8B8"/>${[0,1,2,3,4].map(i=>`<line x1="-26" y1="${-112+i*8}" x2="${i===4?4:26}" y2="${-112+i*8}" stroke="#9E978C" stroke-width="1.3"/>`).join('')}</g>
+      ${mao(-36,-80,.85)}${mao(36,-80,.85)}`,
+    relogio: bracoCaido(-1) + `<path d="M-57,-142 Q-74,-110 -64,-84 L-48,-90 Q-52,-112 -42,-136 Z" ${M}/>
+      <path d="M-64,-88 Q-40,-100 -12,-106 L-10,-90 Q-40,-84 -60,-74 Z" ${M}/><path d="M-14,-106 L-6,-107 L-4,-90 L-12,-89 Z" fill="#2B2B2B"/><circle cx="-9" cy="-98" r="3.2" fill="#C9C4B6" stroke="#6B6B6B" stroke-width=".8"/>${mao(2,-97,.8)}`,
+    queixo: `<path d="M57,-142 Q70,-112 66,-80 L50,-82 Q52,-110 42,-136 Z" ${M}/><path d="M66,-92 Q20,-104 -40,-88 L-38,-72 Q14,-86 64,-76 Z" ${M}/>${mao(-40,-80,.85)}
+      <path d="M-57,-142 Q-72,-110 -60,-90 L-44,-96 Q-52,-112 -42,-136 Z" ${M}/><path d="M-60,-92 Q-34,-126 -10,-160 L2,-152 Q-26,-116 -44,-90 Z" ${M}/>
+      <path d="M-13,-167 Q-2,-175 9,-169 Q11,-156 0,-151 Q-11,-152 -13,-167 Z" fill="${pele}" stroke="${peleS}" stroke-width=".7"/><path d="M-7,-166 q7,-4 13,0" stroke="${peleS}" stroke-width=".9" fill="none" opacity=".6"/>`,
+    coca: bracoCaido(-1) + `<path d="M-62,-138 L-92,-184 L-76,-192 L-50,-146 Z" ${M}/><path d="M-90,-190 L-40,-230 L-31,-217 L-78,-180 Z" ${M}/>
+      <g class="mao-coca">${mao(-33,-224,.85)}</g>`,
+    aponta: bracoCaido(1) + `<path d="M54,-147 L97,-137 L93,-120 L50,-130 Z" ${M}/><path d="M92,-135 L141,-131 L141,-116 L90,-120 Z" ${M}/>
+      <path d="M139,-131 Q152,-133 153,-125 L168,-126 Q171,-122 168,-120 L152,-119 Q150,-114 141,-115 Z" fill="${pele}" stroke="${peleS}" stroke-width=".7"/>`,
+    ombros: `<path d="M-62,-140 L-80,-98 L-66,-93 L-50,-136 Z" ${M}/><path d="M-80,-104 L-110,-116 L-106,-101 L-70,-91 Z" ${M}/><path d="M-104,-117 Q-116,-121 -124,-114 Q-120,-106 -106,-106 Z" fill="${pele}" stroke="${peleS}" stroke-width=".7"/>
+      <path d="M62,-140 L80,-98 L66,-93 L50,-136 Z" ${M}/><path d="M80,-104 L110,-116 L106,-101 L70,-91 Z" ${M}/><path d="M104,-117 Q116,-121 124,-114 Q120,-106 106,-106 Z" fill="${pele}" stroke="${peleS}" stroke-width=".7"/>`,
+    aperto: bracoCaido(-1) + `<path d="M-57,-142 Q-74,-108 -60,-74 L-40,-82 Q-50,-110 -42,-136 Z" ${M}/>
+      <path d="M-62,-80 Q-36,-58 2,-42 L-6,-20 Q-46,-36 -64,-62 Z" ${M}/><ellipse cx="-2" cy="-31" rx="10" ry="13" fill="url(#${u}xadS)" stroke="#2E3D50" stroke-width=".8"/>
+      <g class="mao-aperto"><path d="M-6,-46 Q20,-56 34,-40 Q40,-28 30,-18 Q12,-10 -4,-18 Z" fill="${pele}" stroke="${peleS}" stroke-width=".8"/><path d="M8,-44 Q22,-48 30,-38 M6,-36 Q20,-40 30,-30 M8,-28 Q18,-30 26,-24" stroke="${peleS}" stroke-width="1" fill="none" opacity=".7"/>
+      <path d="M-2,-46 Q8,-56 18,-50" stroke="${peleS}" stroke-width="1" fill="none" opacity=".7"/></g>`
+  };
+  let semente = 7; const aleat = () => ((semente = (semente * 9301 + 49297) % 233280) / 233280);
+  let barba = '';
+  for (let i = 0; i < 260; i++){
+    const x = -21 + aleat() * 42, y = -197 + aleat() * 26, dx = Math.abs(x);
+    const limite = y < -186 ? 22 - (y + 197) * .1 : 19 - (y + 186) * 1.05;   // contorno do maxilar
+    const boca = dx < 9 && y > -190 && y < -177;                               // sem barba na boca e no bigode
+    if (dx > limite || boca || dx > 21) continue;
+    barba += `<circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="${(.22 + aleat() * .2).toFixed(2)}" fill="${aleat() < .3 ? '#8A7E73' : '#3B2C22'}" opacity="${(.35 + aleat() * .35).toFixed(2)}"/>`;
+  }
+  const olho = s => `<path d="M${-15*s},-210 Q${-12*s},-213.7 ${-9.5*s},-213.7 Q${-6.2*s},-213.5 ${-4*s},-210.6 Q${-7*s},-207.7 ${-9.5*s},-207.6 Q${-12.6*s},-207.8 ${-15*s},-210 Z" fill="#E8E0D3"/>`;
+  const iris = s => `<circle cx="${-9.5*s}" cy="-210.6" r="2.35" fill="#4B2F1C"/><circle cx="${-9.5*s}" cy="-210.6" r="1.1" fill="${escuro}"/><circle cx="${-8.8*s}" cy="-211.4" r=".55" fill="#FFF" opacity=".85"/>`;
+  return `<svg class="produtor"${comId ? ' id="produtor"' : ''} viewBox="0 0 640 300" preserveAspectRatio="xMidYMid meet" aria-hidden="true" data-pose="neutro" data-humor="desconfiado">
+   <defs>
+    <linearGradient id="${u}pele" gradientUnits="userSpaceOnUse" x1="-30" y1="0" x2="30" y2="0"><stop offset="0" stop-color="#9A6343"/><stop offset=".45" stop-color="#BE845B"/><stop offset=".8" stop-color="#C98F65"/><stop offset="1" stop-color="#B07650"/></linearGradient>
+    <linearGradient id="${u}chapeu" x1="0" y1="0" x2=".3" y2="1"><stop offset="0" stop-color="#C79C66"/><stop offset="1" stop-color="#9C7445"/></linearGradient>
+    <linearGradient id="${u}aba" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#B98F5B"/><stop offset="1" stop-color="#8A6438"/></linearGradient>
+    <pattern id="${u}xad" width="14" height="14" patternUnits="userSpaceOnUse"><rect width="14" height="14" fill="#5D7690"/><rect width="6" height="14" fill="#4A6079" opacity=".85"/><rect width="14" height="6" fill="#4A6079" opacity=".6"/><rect x="9" width="1.2" height="14" fill="#9FB2C4" opacity=".55"/><rect y="9" width="14" height="1.2" fill="#9FB2C4" opacity=".45"/></pattern>
+    <pattern id="${u}xadS" width="14" height="14" patternUnits="userSpaceOnUse"><rect width="14" height="14" fill="#465B72"/><rect width="6" height="14" fill="#37495D"/><rect x="9" width="1.2" height="14" fill="#8195A8" opacity=".5"/></pattern>
+    <linearGradient id="${u}luz" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#000" stop-opacity=".32"/><stop offset=".45" stop-color="#000" stop-opacity=".05"/><stop offset=".75" stop-color="#FFF" stop-opacity=".06"/><stop offset="1" stop-color="#000" stop-opacity=".18"/></linearGradient>
+    <pattern id="${u}barba" width="2.6" height="2.6" patternUnits="userSpaceOnUse"><circle cx=".8" cy=".8" r=".42" fill="#3E2E24"/><circle cx="2.1" cy="2" r=".35" fill="#6E6258"/></pattern>
+    <radialGradient id="${u}sombraAba" cx=".5" cy="0" r=".9"><stop offset="0" stop-color="#2A160C" stop-opacity=".55"/><stop offset="1" stop-color="#2A160C" stop-opacity="0"/></radialGradient>
+   </defs>
+   <g transform="translate(212,300) scale(1.14)"><g class="pr-andar"><g class="pr-postura"><g class="pr-corpo">
+    <ellipse cx="0" cy="2" rx="80" ry="10" fill="#000" opacity=".2"/>
+    <path d="M-64,0 L-60,-118 Q-58,-142 -34,-150 L-14,-156 L14,-156 L34,-150 Q58,-142 60,-118 L64,0 Z" fill="url(#${u}xad)" stroke="#2E3D50" stroke-width=".9"/>
+    <path d="M-64,0 L-60,-118 Q-58,-142 -34,-150 L-14,-156 L14,-156 L34,-150 Q58,-142 60,-118 L64,0 Z" fill="url(#${u}luz)"/>
+    <path d="M-50,-140 Q-44,-110 -46,-70 M50,-140 Q44,-110 46,-70 M-30,-60 Q-20,-50 -26,-30 M28,-58 Q20,-46 24,-28" stroke="#1F2B38" stroke-width="1.4" opacity=".35" fill="none"/>
+    <path d="M-41,-123 L-17,-123 L-17,-103 Q-29,-100 -41,-103 Z M17,-123 L41,-123 L41,-103 Q29,-100 17,-103 Z" fill="url(#${u}xad)" stroke="#24313F" stroke-width="1"/>
+    <path d="M-42,-124 L-16,-124 L-17,-116 Q-29,-114 -41,-116 Z M16,-124 L42,-124 L41,-116 Q29,-114 17,-116 Z" fill="url(#${u}xadS)" stroke="#24313F" stroke-width="1"/>
+    <circle cx="-29" cy="-117.5" r="1.3" fill="#D9D3C4"/><circle cx="29" cy="-117.5" r="1.3" fill="#D9D3C4"/>
+    <path d="M-1,-138 L-1,0 M5,-138 L5,0" stroke="#24313F" stroke-width="1" opacity=".7"/>
+    ${[-126,-102,-78,-54,-30].map(y=>`<circle cx="2" cy="${y}" r="1.6" fill="#E3DDD0" stroke="#7A7468" stroke-width=".4"/>`).join('')}
+    <path d="M-14,-182 L14,-182 L16,-150 Q0,-146 -16,-150 Z" fill="${pele}"/>
+    <path d="M-14,-182 L14,-182 L14.6,-168 Q0,-160 -14.6,-168 Z" fill="#3A1F12" opacity=".35"/>
+    <path d="M-4,-160 Q0,-156 4,-160" stroke="${peleS}" stroke-width=".9" fill="none" opacity=".6"/>
+    <path d="M-17,-157 L0,-135 L-26,-141 L-22,-152 Z M17,-157 L0,-135 L26,-141 L22,-152 Z" fill="url(#${u}xadS)" stroke="#24313F" stroke-width="1"/>
+    ${Object.entries(poses).map(([k,v]) => `<g class="pose" data-p="${k}">${v}</g>`).join('')}
+    <g class="pr-cabeca">
+      <path d="M-24,-213 Q-31,-216 -31,-206 Q-30,-197 -24,-196 Z" fill="${pele}" stroke="${peleS}" stroke-width=".8"/><path d="M-26.5,-210 Q-29,-206 -26.5,-200" stroke="${peleS}" stroke-width=".9" fill="none"/>
+      <path d="M24,-213 Q31,-216 31,-206 Q30,-197 24,-196 Z" fill="${pele}" stroke="${peleS}" stroke-width=".8"/><path d="M26.5,-210 Q29,-206 26.5,-200" stroke="${peleS}" stroke-width=".9" fill="none"/>
+      <path d="M-22.5,-226 Q-24.6,-212 -24.4,-204 Q-24,-192 -19,-183 Q-12,-173 0,-170.5 Q12,-173 19,-183 Q24,-192 24.4,-204 Q24.6,-212 22.5,-226 Q20.5,-245 0,-245.5 Q-20.5,-245 -22.5,-226 Z" fill="${pele}" stroke="#7E4E32" stroke-width=".55" stroke-opacity=".8"/>
+      <path d="M-22.5,-226 Q-24.6,-212 -24.4,-204 Q-24,-192 -19,-183 Q-12,-173 -5,-171 Q-15,-182 -17.5,-199 Q-18.5,-214 -14.5,-229 Z" fill="#3A1F12" opacity=".2"/><path d="M-17,-201 Q-12,-198 -9,-193 M17,-201 Q12,-198 9,-193" stroke="#5E3722" stroke-width="2.4" opacity=".07" fill="none"/>
+      <path d="M-22.6,-229 Q-24.6,-220 -23.6,-212 Q-22.6,-214 -21.4,-216 Q-21.2,-222 -20,-228.5 Z" fill="#6B5B4E" opacity=".85"/><path d="M22.6,-229 Q24.6,-220 23.6,-212 Q22.6,-214 21.4,-216 Q21.2,-222 20,-228.5 Z" fill="#6B5B4E" opacity=".85"/><path d="M-22.8,-226 l.9,5 M-22.4,-221 l.6,4 M22.8,-226 l-.9,5 M22.4,-221 l-.6,4" stroke="#A89B8E" stroke-width=".45" opacity=".8"/>${barba}
+      <ellipse cx="0" cy="-228" rx="27" ry="10" fill="url(#${u}sombraAba)"/>
+      <path d="M-13,-226.5 Q-2,-228.5 12,-226 M-10,-223.6 Q0,-225 9,-223.4" stroke="#6A3F28" stroke-width=".6" opacity=".45" fill="none"/>
+      <path d="M-16.5,-209 l-2.6,-1.4 M-16.6,-207.4 l-2.8,.4 M16.5,-209 l2.6,-1.4 M16.6,-207.4 l2.8,.4" stroke="#6A3F28" stroke-width=".55" opacity=".6"/>
+      <path d="M-14,-205.6 Q-9.5,-203.6 -5,-205.4 M14,-205.6 Q9.5,-203.6 5,-205.4" stroke="#6A3F28" stroke-width=".6" opacity=".5" fill="none"/>
+      <g class="olhos">${olho(1)}${olho(-1)}
+        <g class="sacada"><g class="pupilas">${iris(1)}${iris(-1)}</g></g>
+        <path d="M-15.2,-210 Q-12,-214 -9.5,-214 Q-6,-213.8 -3.8,-210.6 M15.2,-210 Q12,-214 9.5,-214 Q6,-213.8 3.8,-210.6" stroke="#2C1A10" stroke-width=".95" fill="none" stroke-linecap="round"/>
+        <path d="M-14.4,-209.4 Q-10,-207.2 -5,-210 M14.4,-209.4 Q10,-207.2 5,-210" stroke="#6A3F28" stroke-width=".55" opacity=".6" fill="none"/></g>
+      <g class="palpebras"><path d="M-15.8,-216.5 L-3.4,-216.5 L-3.4,-210.4 Q-9.5,-214.8 -15.8,-210.4 Z" fill="${pele}"/><path d="M15.8,-216.5 L3.4,-216.5 L3.4,-210.4 Q9.5,-214.8 15.8,-210.4 Z" fill="${pele}"/>
+        <path d="M-15.6,-210.6 Q-9.5,-214.8 -3.6,-210.6 M15.6,-210.6 Q9.5,-214.8 3.6,-210.6" stroke="#2C1A10" stroke-width="1.1" fill="none"/></g>
+      <path d="M-14.6,-215.2 Q-9.5,-217.4 -4.6,-215 M14.6,-215.2 Q9.5,-217.4 4.6,-215" stroke="#6A3F28" stroke-width=".55" opacity=".55" fill="none"/>
+      <g class="sob sob-e"><path d="M-4.2,-219.4 Q-8.6,-222.6 -13.4,-221.8 Q-16.6,-221 -18.2,-218.4 Q-14.8,-219.8 -11,-219.8 Q-7.4,-219.6 -4.4,-217.8 Z" fill="#3D2F26"/><path d="M-6,-219.6 l-1.6,-1.4 M-9,-220.4 l-1.6,-.8 M-12.4,-220.6 l-1.6,-.2 M-15.2,-219.8 l-1.4,.2" stroke="#6E6055" stroke-width=".4"/></g>
+      <g class="sob sob-d"><path d="M4.2,-219.4 Q8.6,-222.6 13.4,-221.8 Q16.6,-221 18.2,-218.4 Q14.8,-219.8 11,-219.8 Q7.4,-219.6 4.4,-217.8 Z" fill="#3D2F26"/><path d="M6,-219.6 l1.6,-1.4 M9,-220.4 l1.6,-.8 M12.4,-220.6 l1.6,-.2 M15.2,-219.8 l1.4,.2" stroke="#6E6055" stroke-width=".4"/></g>
+      <path d="M-2.6,-212 Q-3.8,-203 -6.2,-197.6" stroke="#5E3722" stroke-width=".9" opacity=".45" fill="none"/>
+      <path d="M-6.5,-196.6 Q-4.6,-193.4 -1.6,-194.4 Q0,-193.2 1.6,-194.4 Q4.6,-193.4 6.5,-196.6" stroke="#5E3722" stroke-width="1.1" fill="none"/>
+      <ellipse cx="-3" cy="-195.2" rx="1.3" ry=".7" fill="#3A1F12" opacity=".6"/><ellipse cx="3" cy="-195.2" rx="1.3" ry=".7" fill="#3A1F12" opacity=".6"/>
+      <ellipse cx="1.2" cy="-199" rx="1.6" ry="1.1" fill="#FFF" opacity=".12"/>
+      <path d="M-8.5,-196 Q-13.5,-189 -12.5,-181.5 M8.5,-196 Q13.5,-189 12.5,-181.5" stroke="#5E3722" stroke-width=".8" opacity=".28" fill="none"/>
+      <g class="boca">
+        <path class="bf bf-neutra" d="M-7,-182.6 Q0,-181.6 7,-182.6" stroke="#6E3E30" stroke-width="1.35" fill="none" stroke-linecap="round"/>
+        <path class="bf bf-sorriso" d="M-8.5,-184 Q0,-178.4 8.5,-184" stroke="#6E3E30" stroke-width="1.35" fill="none" stroke-linecap="round"/>
+        <path class="bf bf-seria" d="M-7,-180.8 Q0,-183.6 7,-180.8" stroke="#6E3E30" stroke-width="1.35" fill="none" stroke-linecap="round"/>
+        <ellipse class="bf bf-o" cx="0" cy="-181" rx="3" ry="3.2" fill="#3A1A14"/>
+        <path class="bf bf-torta" d="M-6,-181.6 Q1,-182 7,-184.4" stroke="#6E3E30" stroke-width="1.35" fill="none" stroke-linecap="round"/>
+        <path class="bf bf-tensa" d="M-7,-181.6 Q-3.5,-183.4 0,-181.9 Q3.5,-183.4 7,-181.6" stroke="#6E3E30" stroke-width="1.35" fill="none" stroke-linecap="round"/>
+        <path class="bf bf-riso" d="M-9,-184.5 Q0,-184 9,-184.5 Q6,-175.5 0,-175.5 Q-6,-175.5 -9,-184.5 Z" fill="#3A1A14"/><path class="bf bf-riso" d="M-7.5,-183.6 Q0,-183.2 7.5,-183.6 L7,-181.8 Q0,-181.2 -7,-181.8 Z" fill="#EDE6D8"/>
+        <ellipse class="boca-aberta" cx="0" cy="-181.6" rx="5.8" ry="3.2" fill="#3A1A14"/>
+      </g>
+      <path d="M-5.5,-180.6 Q0,-177.4 5.5,-180.6 Q0,-178.8 -5.5,-180.6 Z" fill="#9A5E48" opacity=".45"/>
+      <path d="M-6,-177.8 Q0,-176.2 6,-177.8" stroke="#7A4632" stroke-width=".7" opacity=".3" fill="none"/>
+      <path d="M-13,-187 Q-7,-193.6 0,-190.6 Q7,-193.6 13,-187 Q11,-184.4 7,-186 Q3,-187.6 0,-186.6 Q-3,-187.6 -7,-186 Q-11,-184.4 -13,-187 Z" fill="#4F4034"/>
+      <path d="M-10,-187.5 l1.5,-3 M-7,-187.6 l1,-3.6 M-4,-188 l.6,-3 M4,-188 l-.6,-3 M7,-187.6 l-1,-3.6 M10,-187.5 l-1.5,-3" stroke="#9A8B7C" stroke-width=".5" opacity=".7"/>
+      <path d="M-2,-172.6 Q0,-171.4 2,-172.6" stroke="#5E3722" stroke-width=".7" opacity=".4" fill="none"/>
+      <g class="chapeu">
+        <path d="M-26,-234 Q-27.5,-251 -22,-259 Q-12,-265 0,-259.5 Q12,-265 22,-259 Q27.5,-251 26,-234 Z" fill="url(#${u}chapeu)" stroke="#6E4E2C" stroke-width=".9"/>
+        <path d="M-9,-261 Q0,-254.5 9,-261 M-17,-257 Q-20,-250 -19.5,-243 M17,-257 Q20,-250 19.5,-243" stroke="#7A5630" stroke-width="1" fill="none" opacity=".65"/><path d="M8,-258 Q16,-257 22,-252" stroke="#E2C08C" stroke-width="1" opacity=".3" fill="none"/>
+        <path d="M-26.8,-241.5 Q0,-244.5 26.8,-241.5 L26.4,-234.5 Q0,-237.5 -26.4,-234.5 Z" fill="#3B2A1C"/>
+        <path d="M-26.6,-240 Q0,-242.8 26.6,-240" stroke="#6B5136" stroke-width=".6" fill="none"/>
+        <path d="M-64,-230 Q-58,-244 -30,-240 Q0,-243 30,-240 Q58,-244 64,-230 Q60,-226 52,-228 Q26,-232 0,-231 Q-26,-232 -52,-228 Q-60,-226 -64,-230 Z" fill="url(#${u}aba)" stroke="#6E4E2C" stroke-width=".9"/>
+        <path d="M-62,-229.4 Q-52,-226.4 -26,-230.4 Q0,-231.6 26,-230.4 Q52,-226.4 62,-229.4 Q56,-224.6 30,-227.2 Q0,-228.6 -30,-227.2 Q-56,-224.6 -62,-229.4 Z" fill="#3A2412" opacity=".45"/>
+        <path d="M-58,-234 Q-44,-240 -30,-238.6 M58,-234 Q44,-240 30,-238.6" stroke="#E2C08C" stroke-width=".8" opacity=".35" fill="none"/>
+      </g>
+    </g>
+   </g></g></g></g>
+  </svg>`;
+}
+
+function produtorHTML(comId = true){ return produtorSVG(comId); }
+
+/* retrato discreto do produtor (silhueta) e medidor de interesse */
+function silhueta(cor){ return `<svg viewBox="0 0 64 64" class="silh" aria-hidden="true"><circle cx="32" cy="32" r="31" fill="#EEF0F1" stroke="${cor}" stroke-width="3"/>
+  <path d="M14,60 Q16,44 32,42 Q48,44 50,60 Z" fill="#4A5157"/><circle cx="32" cy="28" r="10" fill="#4A5157"/>
+  <path d="M23,22 L23.5,12.5 Q27.5,9 32,12 Q36.5,9 40.5,12.5 L41,22 Z" fill="#2F353A"/><path d="M23.2,19.5 L40.8,19.5 L41,22 L23,22 Z" fill="#1C2023"/><path d="M11,17.5 Q14,24.5 32,24.5 Q50,24.5 53,17.5 Q49,22 32,21.6 Q15,22 11,17.5 Z" fill="#23272A"/></svg>`; }
+function medidor(v){
+  const a = Math.PI * (1 - v/100), x = 60 + 46*Math.cos(a), y = 58 - 46*Math.sin(a);
+  const arco = (a0, a1, cor) => { const p = t => [60 + 46*Math.cos(Math.PI*(1-t)), 58 - 46*Math.sin(Math.PI*(1-t))];
+    const [x0,y0] = p(a0), [x1,y1] = p(a1); return `<path d="M${x0},${y0} A46,46 0 0 1 ${x1},${y1}" stroke="${cor}" stroke-width="10" fill="none"/>`; };
+  return `<svg viewBox="0 0 120 66" class="gauge" role="img" aria-label="Interesse ${v} de 100">
+    ${arco(0,.3,'#A71D21')}${arco(.3,.6,'#C98A1B')}${arco(.6,.8,'#6E8F45')}${arco(.8,1,'#2F6B4F')}
+    <line x1="60" y1="58" x2="${x.toFixed(1)}" y2="${y.toFixed(1)}" stroke="#1A1A1A" stroke-width="3" stroke-linecap="round"/><circle cx="60" cy="58" r="5" fill="#1A1A1A"/></svg>`;
+}
+
+/* ========================= MODO DEMONSTRAÇÃO (sem IA) ========================= */
+const DEMO = {
+  A: { tema:/(parad|pe[cç]a|quebr|atendiment|assist|manuten|janela|atras|t[eé]cnico)/,
+    S:['Aplico ureia na cobertura do milho e potássio antes da soja. É tudo com o Hércules.','São uns 8 mil hectares, meio a meio soja e milho safrinha.','Opero com dois operadores, um em cada turno na época da cobertura.'],
+    P:['Problema mesmo, só quando quebra. Aí é dor de cabeça.','Ah, já tive aperto, sim. Máquina parada na hora errada é complicado.'],
+    Ptema:'Na cobertura do ano passado o Hércules ficou parado esperando peça. Veio de longe, demorou.',
+    I:['Foram 4 dias parado. Uns 900 hectares de milho pegaram ureia atrasada.','Pelo que o agrônomo falou, perdi umas 4 a 5 sacas por hectare nesse pedaço. Faz a conta.'],
+    N:'Se a peça e o técnico estivessem aqui do lado, como é com a colheitadeira, eu dormia mais tranquilo, viu.' },
+  B: { tema:/(faixa|amarel|uniform|falha|declive|morro|inclina|medi|cv|sobra|desperd)/,
+    S:['Uso um lançador de 3 mil quilos no trator de 180 cavalos.','Planto soja, milho e trigo. Uns 2.500 hectares.','Aplico a lanço o potássio e a ureia de cobertura.'],
+    P:['Funciona, né. Mas não é perfeito.','Às vezes a lavoura não fica igual, mas acho que é do solo.'],
+    Ptema:'Olha, aparece umas faixas amarelas no milho depois da adubação. Mais nos morros.',
+    I:['Se for o lançador, tô jogando adubo fora. Com a ureia cara desse jeito, dói.','Nunca medi. Mas se for 5% de adubo no lugar errado, já é dinheiro que não volta.'],
+    N:'Se desse para medir isso aqui na fazenda e ver a diferença, aí eu ia levar a sério.' },
+  C: { tema:/(contrat|client|atras|janela|prazo|dia|reclam|perd)/,
+    S:['Atendo seis clientes aqui na região. Cobro por hectare.','Tenho duas máquinas usadas e dois caminhões de apoio.','O pico é a cobertura de ureia, todo mundo quer ao mesmo tempo.'],
+    P:['O aperto é a janela. Todo mundo quer no mesmo dia.','Problema é quando a máquina não dá conta.'],
+    Ptema:'Na safra passada atrasei a cobertura de um cliente e ele reclamou da faixa também. Perdi o contrato.',
+    I:['Era um contrato de uns 3 mil hectares por safra. Fez falta no caixa.','E cliente que sai fala mal. Já senti o efeito em outro.'],
+    N:'Se eu conseguir provar a qualidade com número e cumprir o prazo, eu seguro cliente e cobro melhor.' },
+  D: { tema:/(oficina|pe[cç]a|marca|operador|treinament|manuten|estoque|regula|padr)/,
+    S:['Tenho o 440R, tratores John Deere e um distribuidor de arrasto antigo.','Na cobertura ainda uso terceiro em parte da área.','A oficina aqui atende tudo, mas é muita marca.'],
+    P:['O que me incomoda é manter estoque de peça de tudo quanto é marca.','Treinar operador para cada máquina é um sofrimento.'],
+    Ptema:'Já teve operador que errou a regulagem numa máquina que ele não conhecia. Retrabalho puro.',
+    I:['Só em estoque parado de peça de três marcas é dinheiro amarrado. E o retrabalho custa hora de máquina.','Quando erra regulagem, tem que refazer área. Já perdi uns dois dias assim.'],
+    N:'Ter o distribuidor com a mesma cabine e a mesma oficina do 440R simplificava minha vida, isso eu reconheço.' }
+};
+const DEMO_GERAL = {
+  argCedo:['Calma, você nem sabe como eu trabalho e já tá me vendendo máquina.','Ficha técnica todo mundo tem. Me fala outra coisa.'],
+  argTarde:['Isso que você falou faz sentido para o meu caso.','Tá, isso me interessa.'],
+  outro:['Hum... e o que isso tem a ver comigo?','Certo. Mas onde você quer chegar?','Tá bom. E aí, o que você tem pra me mostrar?'],
+  cansou:'Olha, muita pergunta... onde você quer chegar?',
+  aceite:'Fechado. Vamos marcar esse teste aqui na fazenda e conversar com os números na mão.',
+  confusao:'Pulverizador? Mas a gente tá falando de adubo, de distribuidor. Você entende do assunto mesmo?'
+};
+const PILAR_RX = {
+  rede:/(rede|concession|loja|pe[cç]a|t[eé]cnico|assist|atendiment|garantia|dtac)/,
+  familia:/(400r|430r|440r|mesma cabine|mesmo monitor|plataforma|g5|autotrac|operations|mesma oficina|fam[ií]lia)/,
+  caixa:/(bandeja|teste|\bcv|uniform|g4|divisor|declive|balan[cç]a|inox|meia se[cç][aã]o|36 ?m)/,
+  janela:/(40 ?km|velocidade|ha\/dia|hectares por dia|janela|abastec|carregamento lateral)/
+};
+const POS_RESP = {
+  A:{ pilar:'rede', frase:'Com o 400R DN, peça e técnico estão na mesma concessionária que já atende sua colheitadeira. Na próxima cobertura você não fica 4 dias esperando.', ok:'Se a peça e o técnico estão na mesma loja que já cuida da minha colheitadeira, aí muda a conversa.', fraco:'Tá, mas o que me pegou mesmo foi a máquina parada.' },
+  B:{ pilar:'caixa', frase:'Vamos medir no teste de bandejas o seu lançador e o DS 60 lado a lado, inclusive no morro. Quem decide é o número.', ok:'Se der para medir no teste de bandejas e ver a diferença nos morros, eu quero ver isso.', fraco:'Pode ser, mas meu problema é essa faixa amarela.' },
+  C:{ pilar:'janela', frase:'Com uma máquina de até 40 km/h e a faixa medida no teste de bandejas, você cumpre o prazo e prova a qualidade para o seu cliente.', ok:'Se eu fizer mais hectare por dia e provar a qualidade com número, eu seguro cliente.', fraco:'Interessante, mas meu negócio é prazo e qualidade.' },
+  D:{ pilar:'familia', frase:'O 400R DN usa a mesma cabine, o mesmo monitor e a mesma oficina do seu 440R: uma marca, um treinamento, um estoque de peças.', ok:'Mesma cabine, mesmo monitor e a oficina que já atende o 440R... isso simplifica muito aqui.', fraco:'Tá, mas o que me cansa é manter três marcas.' }
+};
+function classificar(t){
+  const s = t.toLowerCase(), q = s.includes('?');
+  if (/pulveriz/.test(s) && /(adub|distribu|lan[cç]o|ureia|pot[aá]ssio)/.test(s)) return 'CONFUSAO';
+  if (!q && /(400r|ds ?60|nossa m[aá]quina|nosso distribuidor|ficha|cavalos|\bcv\b|balan[cç]a|g4|pre[cç]o|desconto|proposta|inox|km\/h)/.test(s)) return 'ARGUMENTO';
+  if (/(quanto (isso )?(custou|perdeu|custa|representa|deixou|vale|d[aá])|o que acontece|qual (foi )?o impacto|quantos (dias|hectares|sacos|sacas) ?(ficou|ficaram|parad|perd|atras|sofr|foram|com problema)|quanto de (produtividade|saca|dinheiro|preju)|e se (isso|acontecer))/.test(s)) return 'I';
+  if (/(ajudaria|valeria|o que mudaria|seria [uú]til|faria diferen|quanto vale pra|importante pra voc|resolveria|gostaria de)/.test(s)) return 'N';
+  if (/(problema|dificuldade|j[aá] (teve|ficou|aconteceu|viu|perdeu|atrasou)|preocupa|reclam|incomoda|dif[ií]cil|falha|parou|atras|aperto)/.test(s)) return 'P';
+  if (q) return 'S';
+  return 'OUTRO';
+}
+function demoTurn(t){
+  const r = demoTurnBase(t), s = t.toLowerCase();
+  r.fez_pergunta_tecnica = false; r.conhecimento = 'nenhum';
+  if (G.tecPendente){                                   // confere a resposta à pergunta técnica anterior
+    const q = TEC_DEMO[G.tecPendente.i]; G.tecPendente = null;
+    if (q.errado.test(s)){ r.conhecimento = 'errado'; r.fala = 'Tem certeza? Não foi isso que me falaram. ' + r.fala; r.interesse = Math.max(0, r.interesse - 12); }
+    else if (q.certo.test(s)){ r.conhecimento = 'certo'; r.interesse = Math.min(100, r.interesse + 6); }
+    else if (/(n[ãa]o sei|vou confirmar|confirmo|te retorno|verificar)/.test(s)){ r.conhecimento = 'nao_sabe'; r.interesse = Math.max(0, r.interesse - 1); }
+    else { r.conhecimento = 'parcial'; }
+  }
+  if ([4, 8, 12].includes(G.turno) && G.tec.perguntas < 3 && !r.aceitou_proximo_passo && !r.encerrou && G.turno < G.limite){
+    const i = G.tec.perguntas % TEC_DEMO.length; G.tecPendente = { i };
+    r.fala = r.fala + ' ' + TEC_DEMO[i].p; r.fez_pergunta_tecnica = true;
+  }
+  return r;
+}
+function demoTurnBase(t){
+  const d = DEMO[G.personaKey], tipo = classificar(t), s = t.toLowerCase();
+  const pick = (arr) => arr[(G.turno + arr.length) % arr.length];
+  let fala, delta = 0, revelou = false, aceitou = false;
+  if (/(teste|bandeja|visita|proposta|demonstra|agendar|marcar)/.test(s) && /\?/.test(s)){
+    if (G.interesse >= 65 && G.dor) return { fala:DEMO_GERAL.aceite, interesse:Math.min(100,G.interesse+5), tipo:'N', revelou_dor:false, aceitou_proximo_passo:true, encerrou:false };
+    return { fala: G.dor ? 'Calma. Ainda não tô convencido de que isso resolve o meu problema.' : 'Teste de quê? Você nem sabe ainda como eu trabalho.', interesse:Math.max(0,G.interesse-4), tipo:'OUTRO', revelou_dor:false, aceitou_proximo_passo:false, encerrou:false };
+  }
+  const palavras = s.replace(/[^a-zà-ú0-9 ]/g, ' ').split(/\s+/).filter(w => w.length > 1);
+  if (/(tomar? uma|tomar? um|cerveja|cervejinha|gelada|cachaça|churrasco|pinga|happy hour|bora beber|bebe?r uma)/.test(s)){
+    const novo = Math.max(0, G.interesse - 2);
+    return { fala:'Hehe, agora não, que eu tô no meio da cobertura. Fala do que você veio fazer aqui.', interesse:novo, tipo:'OUTRO', revelou_dor:false, aceitou_proximo_passo:false, encerrou:false };
+  }
+  if (tipo === 'OUTRO' && palavras.length < 4 && !/\?/.test(s)){
+    G.semSentido = (G.semSentido || 0) + 1;
+    if (G.semSentido >= 3) return { fala:'Olha, eu não tenho tempo pra conversa sem rumo. Passar bem.', interesse:Math.max(0, G.interesse - 10), tipo:'OUTRO', revelou_dor:false, aceitou_proximo_passo:false, encerrou:true };
+    const fala = G.semSentido === 1 ? 'Não entendi. O que você veio me mostrar, exatamente?' : 'De novo? Fala comigo direito, rapaz. Do que se trata?';
+    return { fala, interesse:Math.max(0, G.interesse - 6), tipo:'OUTRO', revelou_dor:false, aceitou_proximo_passo:false, encerrou:false };
+  }
+  G.sSeguidas = tipo === 'S' ? (G.sSeguidas||0)+1 : 0;
+  switch(tipo){
+    case 'CONFUSAO': fala = DEMO_GERAL.confusao; delta = -15; break;
+    case 'ARGUMENTO': { const pr = POS_RESP[G.personaKey];
+      if (!G.dor){ fala = pick(DEMO_GERAL.argCedo); delta = -10; }
+      else if (PILAR_RX[pr.pilar].test(s)){ fala = pr.ok; delta = 12; G.posOk = true; }
+      else { fala = pr.fraco; delta = 2; } } break;
+    case 'S': if (G.sSeguidas > 3){ fala = DEMO_GERAL.cansou; delta = -5; } else { fala = pick(d.S); delta = 2; } break;
+    case 'P': if (d.tema.test(s) || G.spin.P >= 1){ fala = d.Ptema; delta = 12; revelou = true; } else { fala = pick(d.P); delta = 6; } break;
+    case 'I': if (!G.dor && d.tema.test(s)){ fala = d.Ptema; delta = 10; revelou = true; } else if (G.dor){ fala = d.I[Math.min(G.spin.I, d.I.length-1)]; delta = 14; } else { fala = 'Impacto de quê? Não entendi onde você quer chegar.'; delta = 0; } break;
+    case 'N': if (G.dor){ fala = d.N; delta = 15; } else { fala = 'Depende. Ajudaria em quê, exatamente?'; delta = 2; } break;
+    default: fala = pick(DEMO_GERAL.outro); delta = -3;
+  }
+  if (G.evento && G.turno === G.eventoTurno + 1 && G.evento.demo) fala = G.evento.demo + ' ' + fala;
+  const novo = Math.max(0, Math.min(100, G.interesse + delta));
+  return { fala, interesse:novo, tipo: tipo === 'CONFUSAO' ? 'OUTRO' : tipo, revelou_dor:revelou, aceitou_proximo_passo:aceitou, encerrou: novo < 10 };
+}
+
+/* personalidade de cada cliente: nome, jeito de falar, expressões e voz */
+const PERSONALIDADE = {
+  A: { nome:'Valdir', titulo:'Seu Valdir', idade:58, vozIA:'Algenib', nav:{ pitch:.82, rate:.98 }, azure:{ voz:'pt-BR-HumbertoNeural', rate:-4, pitch:-8 },
+    jeito:'Gaúcho de Passo Fundo que subiu para o Mato Grosso nos anos 90 e fez a vida no braço. Firme, curto e meio irônico; desconfia de vendedor que fala bonito; respeita quem conhece a lavoura. Toma tereré no calor. Conta causo de quando abriu a área no cerrado.',
+    expressoes:['bah', 'tchê', 'capaz!', 'barbaridade', 'mas olha só', 'te digo uma coisa'],
+    tts:'um gaúcho de 58 anos que mora no Mato Grosso, voz grave e rouca, sotaque gaúcho, fala firme e curta, com um pouco de ironia' },
+  B: { nome:'Johan', titulo:'Seu Johan', idade:52, vozIA:'Schedar', nav:{ pitch:.95, rate:.92 }, azure:{ voz:'pt-BR-NicolauNeural', rate:-10, pitch:-3 },
+    jeito:'Paranaense de Castro, de família de imigrantes holandeses. Calmo, educado e econômico: faz conta de tudo na ponta do lápis antes de decidir. Fala pausado, pensa antes de responder e não gosta de pressão.',
+    expressoes:['veja bem', 'pois é', 'olha', 'na ponta do lápis', 'com calma'],
+    tts:'um paranaense de 52 anos, voz calma e serena, sotaque do interior do Paraná, fala pausada e educada, como quem faz conta de cabeça' },
+  C: { nome:'Diego', titulo:'Diego', idade:38, vozIA:'Zubenelgenubi', nav:{ pitch:1.05, rate:1.1 }, azure:{ voz:'pt-BR-JulioNeural', rate:8, pitch:3 },
+    jeito:'Goiano de Rio Verde, prestador de serviço que começou com um lançador e hoje tem equipe. Rápido, prático e negociador; fala de hectare por dia, diesel e prazo; ri fácil, mas não perde a conta.',
+    expressoes:['uai', 'trem', 'sô', 'é o seguinte', 'bora'],
+    tts:'um goiano de 38 anos, voz descontraída e enérgica, sotaque goiano, fala rápida e prática, de negociador' },
+  D: { nome:'Marcos', titulo:'Marcos', idade:45, vozIA:'Charon', nav:{ pitch:.92, rate:1 }, azure:{ voz:'pt-BR-AntonioNeural', rate:0, pitch:-3 },
+    jeito:'Mineiro de Unaí, agrônomo e gerente de máquinas da fazenda; responde ao dono. Técnico e cordial, pergunta detalhe, fala com número e compara ficha técnica; gosta de padronizar a frota.',
+    expressoes:['uai', 'trem bão', 'ô', 'deixa eu te falar', 'na prática'],
+    tts:'um mineiro de 45 anos, voz firme e cordial, sotaque mineiro leve, fala técnica e organizada' }
+};
+function personalidade(){ return PERSONALIDADE[G ? G.personaKey : ($('selPersona') && $('selPersona').value) || 'A'] || PERSONALIDADE.A; }
+
+function simSystem(){
+  const p = G.persona, e = G.epoca;
+  return `Você está num JOGO de treino de vendas. Você interpreta um produtor rural brasileiro. Nunca saia do personagem, nunca diga que é uma IA, nunca dê dicas ao vendedor.
+QUEM VOCÊ É: ${personalidade().titulo}, ${personalidade().idade} anos. ${personalidade().jeito}
+SEU JEITO DE FALAR: use com naturalidade, no máximo uma por fala e nunca forçado, expressões como: ${personalidade().expressoes.map(e => '"' + e + '"').join(', ')}. Mantenha a mesma personalidade a conversa inteira; ela muda de humor, não de jeito.
+PERFIL: ${p.perfil}
+ONDE: ${p.fazenda}
+FROTA: ${p.frota}
+RELAÇÃO COM A CONCESSIONÁRIA JOHN DEERE: ${p.historico}
+ÉPOCA: ${e.nome}. ${e.ctx}
+DOR ESCONDIDA (segredo): ${p.dor}
+${KB.glossario}
+REGRAS DA FALA:
+- Português informal do Brasil, respostas curtas como numa conversa de verdade: 1 ou 2 frases, no máximo umas 30 palavras, coerente com a época e a frota.
+- Revele a dor escondida aos poucos e SOMENTE se o vendedor fizer perguntas de Problema ou Implicação sobre o tema dela.
+- Quando receber boas perguntas de Implicação, dê números do seu caso (dias, hectares, prejuízo estimado).
+- Se o vendedor fizer boa pergunta de Necessidade, diga com suas palavras o valor que você enxerga.
+- Mensagens entre colchetes começando com [NARRADOR] são acontecimentos da cena: reaja a eles, nunca as cite como fala do vendedor.
+COMO VOCÊ FALA E REAGE (como gente de verdade, não como robô):
+- Reaja primeiro ao que o vendedor disse antes de responder, quando fizer sentido: "Hum...", "Olha...", "Rapaz...", "Pois é.", "Ah, isso sim.", "Opa, peraí.". Varie e não exagere: nem toda fala precisa disso.
+- Use reticências para pausas e, de vez em quando, frases que mudam no meio, como na fala real. Pode rir ("hehe") quando algo for engraçado ou quando se sentir à vontade.
+- Lembre do que já foi dito na conversa e retome ("Como eu te falei...", "Voltando no que você perguntou...").
+- Seu humor muda com a conversa: pergunta boa te deixa mais aberto e falante; papo de vendedor te deixa seco e curto.
+CONDUTA DO VENDEDOR (reaja como um produtor de verdade):
+- Desrespeito, palavrão ou ofensa: você se ofende e encerra a visita na hora (encerrou = true, interesse 0).
+- Mensagem sem sentido, solta ou fora do assunto (um número, "certo o quê", conversa fiada): estranhe e pergunte o que ele veio fazer; desça de 5 a 10. Se repetir pela terceira vez, perca a paciência e encerre a visita (encerrou = true).
+- Convite ou brincadeira fora de hora (tomar uma, churrasco): responda com bom humor, sem perder o foco ("Agora não, tô no meio da cobertura"), e desça um pouco.
+TESTE DE CONHECIMENTO DA MÁQUINA (parte do treino):
+- Ao longo da visita, faça 3 perguntas técnicas sobre o 400R DN, uma por vez e em momentos naturais, como um produtor curioso ou desconfiado faria (capacidade da caixa, faixa de aplicação, seções, CV%, se aplica calcário, motor, velocidade, vão livre, piloto e monitor, garantia e peças). Varie os temas e não pergunte o que o vendedor já respondeu.
+- Quando a mensagem trouxer "faça uma pergunta técnica", a sua resposta TEM de terminar com uma pergunta técnica.
+- Confira cada resposta do vendedor com a FICHA TÉCNICA abaixo. Certa e segura: mais confiança (+5 a +10). Errada, inventada ou prometendo o que não existe (por exemplo CV abaixo de 15%, aplicar calcário, 12 seções, faixa de 50 m): desça de 10 a 15 e questione ("Tem certeza? Não foi isso que me falaram."). "Não sei, vou confirmar e te retorno" honesto: desça só 0 a 2. Nunca diga a resposta certa.
+- Vale também para o que o vendedor afirmar sem você perguntar: informação técnica errada derruba a confiança.
+CAMPO "fez_pergunta_tecnica": true se ESTA fala sua termina com uma pergunta técnica sobre a máquina.
+CAMPO "conhecimento": como foi a ÚLTIMA resposta do vendedor a uma pergunta técnica sua, ou uma afirmação técnica dele: certo, parcial, errado, nao_sabe; use "nenhum" quando a mensagem dele não tiver conteúdo técnico.
+${fichaTecnica()}
+CAMPO "emocao": a emoção desta fala, coerente com o que aconteceu (pergunta que te pegou = surpreso ou pensativo; tocou na dor = preocupado; empurrou produto = irritado ou impaciente; entendeu seu lado = satisfeito; algo engraçado ou muito à vontade = rindo).
+CAMPO "gesto": o gesto natural que acompanha a fala: acena (concorda), balanca_cabeca (discorda), coca_cabeca (dúvida, conta algo chato), aponta_maquina (fala da frota ou da lavoura), da_de_ombros (tanto faz, não sabe), cruza_bracos (fecha), olha_relogio (pressa), mao_no_queixo (pensa), abre_maos (explica). Use "nenhum" quando nenhum gesto for natural.
+REGRAS DO INTERESSE (0 a 100, valor atual informado em cada mensagem):
+- Suba de 5 a 15 quando o vendedor mostrar que entende a sua operação e o seu problema, e quando ligar o 400R DN a uma dor que você já contou, com argumento que faz sentido para você (rede de atendimento, mesma plataforma do pulverizador, qualidade da distribuição, janela).
+- Suba pouco (0 a 3) com conversa genérica; perguntas demais sem rumo cansam (−5).
+- Desça de 5 a 15 se o vendedor empurrar produto, ficha técnica ou preço antes de entender seu problema, se o argumento não tiver nada a ver com a sua realidade, se falar mal do concorrente, se prometer o que não existe, ou se confundir distribuidor com pulverizador.
+- Se o interesse cair abaixo de 10, encerre a visita educadamente (encerrou = true).
+- Só aceite um próximo passo concreto (teste de bandejas, visita técnica, proposta) se o interesse estiver em 75 ou mais E o vendedor pedir. Então aceitou_proximo_passo = true.
+CAMPO "tipo": classifique a ÚLTIMA mensagem do vendedor: S, P, I, N, ARGUMENTO (falou de produto/benefício), OUTRO.
+CAMPO "revelou_dor": true se nesta fala você revelou a dor escondida ou parte importante dela.`;
+}
+
+const TURN_SCHEMA = { type:'OBJECT', properties:{
+  fala:{ type:'STRING' }, interesse:{ type:'INTEGER' },
+  tipo:{ type:'STRING', enum:['S','P','I','N','ARGUMENTO','OUTRO'] },
+  revelou_dor:{ type:'BOOLEAN' }, aceitou_proximo_passo:{ type:'BOOLEAN' }, encerrou:{ type:'BOOLEAN' },
+  fez_pergunta_tecnica:{ type:'BOOLEAN' },
+  conhecimento:{ type:'STRING', enum:['nenhum','certo','parcial','errado','nao_sabe'] },
+  emocao:{ type:'STRING', enum:['neutro','satisfeito','rindo','surpreso','pensativo','desconfiado','preocupado','irritado','impaciente'] },
+  gesto:{ type:'STRING', enum:['nenhum','acena','balanca_cabeca','coca_cabeca','aponta_maquina','da_de_ombros','cruza_bracos','olha_relogio','mao_no_queixo','abre_maos'] }
+}, required:['fala','interesse','tipo','revelou_dor','aceitou_proximo_passo','encerrou','fez_pergunta_tecnica','conhecimento','emocao','gesto'] };
+
+const CRIT = { type:'OBJECT', properties:{ nota:{type:'INTEGER'}, comentario:{type:'STRING'} }, required:['nota','comentario'] };
+const EVAL_SCHEMA = { type:'OBJECT', properties:{
+  conversa:CRIT, descoberta:CRIT, posicionamento:CRIT, objecoes:CRIT, fechamento:CRIT, conhecimento:CRIT,
+  melhor_momento:{type:'STRING'}, melhorar:{type:'STRING'}, frase_sugerida:{type:'STRING'}
+}, required:['conversa','descoberta','posicionamento','objecoes','fechamento','conhecimento','melhor_momento','melhorar','frase_sugerida'] };
+const CRIT_NOMES = {
+  conversa:'Construção da conversa', descoberta:'Entendimento do cliente', posicionamento:'Posicionamento do 400R DN',
+  objecoes:'Objeções e imprevistos', fechamento:'Próximo passo', conhecimento:'Conhecimento do 400R DN'
+};
+function evalSystem(){
+  return `Você é um gerente comercial experiente avaliando um vendedor da rede John Deere numa visita simulada para vender o distribuidor de fertilizante 400R DN (caixa New Leader DS 60). Linhas com [NARRADOR] são eventos da cena, não falas do vendedor.
+Avalie a CAPACIDADE DO VENDEDOR DE SE POSICIONAR, construir a conversa e posicionar o produto. Não avalie técnica de perguntas.
+Cenário: ${G.persona.fazenda}, ${G.epoca.nome}. Frota do cliente: ${G.persona.frota}. Objetivo do vendedor: ${G.persona.objetivo}
+A dor escondida do produtor era: ${G.persona.dor}
+Pilares de posicionamento corretos: rede John Deere (peças, técnicos, garantia, atendimento perto), família 400R (mesma plataforma do pulverizador 430R/440R), caixa New Leader (disco G4, divisor de declive, inox, balança, teste de bandejas), janela operacional (até 40 km/h).
+Dê nota de 0 a 10 em cada critério, com comentário curto:
+- conversa: conduziu com naturalidade, escutou, foi construindo confiança, usou a ficha da visita (época, frota, histórico), não despejou ficha técnica.
+- descoberta: entendeu a operação e chegou na dor real do produtor.
+- posicionamento: ligou o 400R DN à dor DESTE cliente, com o pilar certo e na hora certa; não prometeu o que não existe.
+- objecoes: lidou bem com resistência, concorrente e com o evento da cena.
+- fechamento: propôs um próximo passo concreto (teste de bandejas, visita, proposta) no momento certo.
+- conhecimento: as respostas às perguntas técnicas do produtor e tudo o que o vendedor afirmou sobre a máquina batem com a FICHA TÉCNICA? Certo e seguro = nota alta. Cada informação errada, inventada ou promessa fora dos limites tira nota; "vou confirmar" honesto tira pouco. No comentário, cite cada informação errada e qual seria a correta.
+${fichaTecnica()}
+CONDUTA: se o vendedor foi desrespeitoso, usou palavrão ou ofendeu o produtor, dê no máximo 1 em todos os critérios e diga isso no comentário de "conversa" e em "melhorar".
+Penalize: confundir distribuidor com pulverizador, inventar especificação, prometer CV abaixo de 15%, falar mal do concorrente.
+Placar das perguntas técnicas nesta visita: ${G.tec.perguntas} perguntas; respostas certas ${G.tec.certo}, parciais ${G.tec.parcial}, erradas ${G.tec.errado}, "vou confirmar" ${G.tec.nao_sabe}.
+"melhor_momento": cite a melhor fala do vendedor. "melhorar": o principal ajuste. "frase_sugerida": uma frase de posicionamento que o vendedor poderia ter usado com este cliente.
+Português do Brasil, curto e prático, sem travessão.
+${KB.glossario}`;
+}
+function avaliarDemo(){
+  const falas = G.hist.filter(m => m.role === 'user').map(m => m.parts[0].text.replace(/\n\n\(Interesse atual.*\)$/s,'').replace(/^\[NARRADOR\].*?\n\n/s,'').toLowerCase());
+  const tudo = falas.join(' '), pilares = Object.keys(PILAR_RX).filter(k => PILAR_RX[k].test(tudo));
+  const pediu = /(teste|bandeja|visita|proposta|demonstra|agendar|marcar)/.test(tudo), ganhou = G.resultado === 'win';
+  const n = (v) => Math.max(0, Math.min(10, Math.round(v)));
+  const conversa = n((G.argCedo ? 4 : 7) + (G.spin.P + G.spin.I >= 2 ? 3 : 0) - (G.sSeguidas > 3 ? 2 : 0));
+  const descoberta = n(G.dor ? 8 + (G.spin.I > 0 ? 2 : 0) : (G.spin.P > 0 ? 4 : 2));
+  const posicionamento = n(G.posOk ? 9 : (pilares.length ? 4 + pilares.length : 2) - (G.argCedo ? 2 : 0));
+  const objecoes = n(G.interesse >= 60 ? 8 : G.interesse >= 35 ? 5 : 3);
+  const fechamento = n(ganhou ? 10 : pediu ? 5 : 1);
+  const pr = POS_RESP[G.personaKey];
+  if (G.ofensa){
+    const z = c => ({ nota:0, comentario:c });
+    return { conversa:z('Foi desrespeitoso com o cliente: a visita acabou ali.'), descoberta:z('A conversa não chegou ao cliente.'), posicionamento:z('O produto não foi posicionado.'),
+      objecoes:z('Sem tratamento de objeções.'), fechamento:z('Sem próximo passo: o cliente encerrou a visita.'), conhecimento:z('Não foi possível avaliar.'),
+      melhor_momento:'(nenhum)', melhorar:'Respeito ao cliente é o primeiro requisito: palavrão ou ofensa encerra qualquer visita.', frase_sugerida: pr.frase };
+  }
+  return {
+    conversa:{ nota:conversa, comentario: G.argCedo ? 'Falou de produto antes de entender o cliente; o produtor esfriou.' : 'Conduziu entendendo o cliente antes de falar do produto.' },
+    descoberta:{ nota:descoberta, comentario: G.dor ? 'Chegou na dor real do produtor.' : 'Não chegou na dor real; faltou perguntar sobre o problema.' },
+    posicionamento:{ nota:posicionamento, comentario: G.posOk ? 'Ligou o 400R DN à dor certa deste cliente.' : `O pilar mais forte para este cliente era: ${KB.spin[pr.pilar === 'caixa' ? 'qualidade' : pr.pilar].nome}.` },
+    objecoes:{ nota:objecoes, comentario: (G.interesse >= 60 ? 'Manteve o produtor engajado mesmo com resistência' : 'O interesse caiu: retome a dor do cliente quando ele resistir') + (G.eventoTurno > 0 && G.turno >= G.eventoTurno ? (G.interesse >= 60 ? ' e com o imprevisto da visita.' : ' e use o imprevisto a seu favor.') : '.') },
+    fechamento:{ nota:fechamento, comentario: ganhou ? 'Pediu o próximo passo na hora certa.' : pediu ? 'Pediu o próximo passo, mas antes de o produtor estar pronto.' : 'Não propôs um próximo passo concreto.' },
+    conhecimento:(() => { const tc = G.tec, resp = tc.certo + tc.parcial + tc.errado + tc.nao_sabe;
+      const nota = resp ? n(10 * (tc.certo + tc.parcial * .6 + tc.nao_sabe * .4) / resp - tc.errado * 2) : 5;
+      return { nota, comentario: !resp ? 'O produtor não chegou a testar o conhecimento da máquina nesta visita.' : tc.errado ? `Errou ${tc.errado} de ${resp} respostas técnicas. Revise a ficha: caixa de 5,66 m³ nivelada, faixa de 36 m, meia seção, CV de 15 a 20%, não aplica calcário nem gesso.` : `Respondeu bem às perguntas técnicas (${tc.certo + tc.parcial} de ${resp}).` }; })(),
+    melhor_momento: G.melhor || '(no modo demonstração, a fala que mais subiu o interesse)',
+    melhorar: !G.dor ? 'Descubra a dor antes de posicionar o produto.' : !G.posOk ? 'Ligue o produto à dor com o pilar certo para este cliente.' : !ganhou ? 'Peça o próximo passo assim que o produtor demonstrar interesse.' : 'Bom trabalho. Tente o mesmo cliente em outra época.',
+    frase_sugerida: pr.frase
+  };
+}
+/* ========================= TESTE DE CONHECIMENTO DA MÁQUINA ========================= */
+function fichaTecnica(){
+  const p = KB.produto;
+  return `FICHA TÉCNICA VALIDADA DO ${p.nome.toUpperCase()} (gabarito; só isto é verdade, o resto é invenção):
+- ${[...p.familia, ...p.caixa, ...p.rede].join('\n- ')}
+LIMITES (prometer o contrário é erro grave):
+- ${p.limites.join('\n- ')}`;
+}
+/* perguntas do modo demonstração (sem IA): resposta certa / errada por palavras-chave */
+const TEC_DEMO = [
+  { p:'E quanto leva essa caixa, cheia?', certo:/5[,.]?66|5[,.]7|5 ?mil|cinco e meio/, errado:/\b(8|9|10)\s?(mil|t|ton|m³|m3)|8\.000|9\.000/ },
+  { p:'Qual a faixa de aplicação dela, de verdade?', certo:/\b36\b/, errado:/\b(40|42|45|48|50)\s?m/ },
+  { p:'Ela aplica calcário também? Eu faço calcário todo ano.', certo:/n[ãa]o\s|n[ãa]o\.|só fertilizante|granulado/, errado:/\b(sim|aplica sim|faz calc|consegue)/ },
+  { p:'E esse CV que vocês falam, fica em quanto?', certo:/\b(15|16|17|18|19|20)\s?%|15 a 20|quinze|vinte/, errado:/\b([0-9]|1[0-4])\s?%|abaixo de 15|menos de 10/ },
+  { p:'Quantas seções ela corta?', certo:/(duas|\b2\b|meia se[cç][aã]o)/, errado:/\b(4|6|8|12|16)\b/ }
+];
+function contaTec(r){
+  const t = G.tec, c = r.conhecimento;
+  if (c && c !== 'nenhum' && t[c] !== undefined) t[c]++;
+  if (r.fez_pergunta_tecnica) t.perguntas++;
+}
+
+/* ========================= SIMULADOR (JOGO) ========================= */
+fill($('selPersona'), KB.personas, v => v.nome);
+fill($('selEpoca'), KB.epocas, v => v.nome);
+$('selEpoca').value = 'dez';
+let G = null;
+
+function fichaHTML(p, e){
+  return `<dl>
+    <dt>Onde</dt><dd>${esc(p.fazenda)}</dd>
+    <dt>Época</dt><dd>${esc(e.nome)}. ${esc(e.ctx)}</dd>
+    <dt>Frota atual</dt><dd>${esc(p.frota)}</dd>
+    <dt>Histórico com a loja</dt><dd>${esc(p.historico)}</dd>
+    <dt>Seu objetivo</dt><dd><b>${esc(p.objetivo)}</b></dd></dl>`;
+}
+/* prepara com antecedência a voz da fala de abertura do cliente escolhido */
+let preparoTimer = null;
+function prepararAbertura(){
+  clearTimeout(preparoTimer);
+  preparoTimer = setTimeout(() => {
+    if (G || !vozLigada || !usarVozIA()) return;
+    const p = KB.personas[$('selPersona').value];
+    if (p) gerarAudioIA(p.abertura, 'produtor').catch(() => {});
+  }, 700);
+}
+function renderFicha(){
+  if (typeof prepararAbertura === 'function') prepararAbertura();
+  if ($('avisoDemo')) $('avisoDemo').hidden = temIA();
+  const pk = $('selPersona').value, ek = $('selEpoca').value, p = KB.personas[pk], e = KB.epocas[ek];
+  $('ficha').innerHTML = `<div class="ficha"><h3>Ficha da visita</h3>${fichaHTML(p,e)}
+    <p class="note" style="margin:8px 0 0">Tempo: ${esc($('selLimite').value)} perguntas antes de o produtor voltar para a lavoura.</p></div>`;
+  $('setupCena').innerHTML = '<div class="cena-fundo">' + cenaSVG({ epoca:ek, persona:pk, clima:'' }) + '</div>' + produtorSVG(false);
+}
+['selPersona','selEpoca','selLimite'].forEach(id => $(id).addEventListener('change', renderFicha));
+$('btnSortear').onclick = () => {
+  const pick = o => { const k = Object.keys(o); return k[Math.floor(Math.random()*k.length)]; };
+  $('selPersona').value = pick(KB.personas); $('selEpoca').value = pick(KB.epocas); renderFicha();
+};
+renderFicha();
+
+/* ===== voz: leitura em voz alta =====
+   1º caminho: voz natural da IA do Gemini (mesma chave), com tom conforme o humor do produtor
+               e a boca acompanhando o volume real do áudio.
+   2º caminho (sem chave, sem internet ou se a IA falhar): voz do próprio navegador. */
+const TEM_VOZ_NAV = 'speechSynthesis' in window;
+const CtxAudio = window.AudioContext || window.webkitAudioContext;
+const TEM_VOZ = TEM_VOZ_NAV || !!CtxAudio;
+let vozLigada = true;
+try { const v = localStorage.getItem('argds60_voz'); if (v !== null) vozLigada = v === '1'; } catch(e){}
+let vozesPT = [];
+function carregarVozes(){ if (TEM_VOZ_NAV) vozesPT = speechSynthesis.getVoices().filter(v => /^pt[-_]?BR/i.test(v.lang)); }
+if (TEM_VOZ_NAV){ carregarVozes(); speechSynthesis.onvoiceschanged = carregarVozes; }
+function escolherVoz(tipo){
+  if (!vozesPT.length) return null;
+  const masc = /Antonio|Daniel|Fabio|Humberto|Donato|Julio|Nicolau|Valerio|Leonel|Macerio/i;
+  if (tipo === 'produtor') return vozesPT.find(v => masc.test(v.name) && /Online|Natural/i.test(v.name)) || vozesPT.find(v => masc.test(v.name)) || vozesPT[0];
+  return vozesPT.find(v => !masc.test(v.name) && /Online|Natural|Google/i.test(v.name)) || vozesPT.find(v => !masc.test(v.name)) || vozesPT[0];
+}
+
+/* --- voz da IA (Gemini TTS) --- */
+/* nomes conhecidos (do mais novo ao mais antigo); a lista real vem do Google na primeira fala */
+let MODELOS_TTS = ['gemini-3.8-flash-tts', 'gemini-3.8-flash-lite-tts', 'gemini-3.1-flash-tts-preview', 'gemini-2.5-flash-preview-tts'];
+let ttsDescoberto = null, vozNavegadorNaVisita = false, motivoVoz = '';
+function versaoModelo(n){ const m = n.match(/gemini-(\d+)(?:\.(\d+))?/); return m ? (+m[1]) * 100 + (+(m[2] || 0)) : 0; }
+function descobrirTTS(){
+  if (!ttsDescoberto) ttsDescoberto = (async () => {
+    try {
+      const r = await chamaGemini('models?pageSize=1000');
+      if (!r.ok) return;
+      const d = await r.json();
+      const achados = (d.models || []).filter(m => /tts/i.test(m.name) && (m.supportedGenerationMethods || []).includes('generateContent')).map(m => m.name.replace(/^models\//, ''));
+      if (!achados.length) return;
+      /* mais novo primeiro; "lite" depois do normal da mesma versão; prévias por último */
+      achados.sort((a, b) => versaoModelo(b) - versaoModelo(a) || (/lite/.test(a) - /lite/.test(b)) || (/preview/.test(a) - /preview/.test(b)));
+      MODELOS_TTS = [...new Set([...achados, ...MODELOS_TTS])]; modeloTTS = 0;
+    } catch(e){}
+  })();
+  return ttsDescoberto;
+}
+const VOZ_IA = { produtor:'Algenib', narrador:'Kore' };
+const TOM_HUMOR = {
+  impaciente:'com pressa, seco e um pouco impaciente',
+  desconfiado:'desconfiado, pensando antes de responder',
+  interessado:'interessado, num tom de conversa tranquila',
+  animado:'animado e cordial, sorrindo'
+};
+let ctxAudio = null, fonteAtual = null, falhasIA = 0, modeloTTS = 0, pausaIAAte = 0;
+const cacheAudio = new Map();
+function provedorVoz(){ return S.voz === 'nav' ? 'nav' : S.voz === 'ia' ? 'gemini' : 'azure'; }
+function usarVozIA(){
+  const p = provedorVoz();
+  if (p === 'nav' || !CtxAudio || vozNavegadorNaVisita) return false;
+  return p === 'azure' ? !!S.envio : temIA();
+}
+function avisoVoz(msg){ const d = $('vozDica'); if (d && !ouvindo) d.textContent = msg; }
+function abrirAudio(){
+  if (!CtxAudio) return null;
+  if (!ctxAudio) ctxAudio = new CtxAudio();
+  if (ctxAudio.state === 'suspended') ctxAudio.resume();
+  return ctxAudio;
+}
+document.addEventListener('click', () => { if (usarVozIA()) abrirAudio(); }, { capture:true });
+const TOM_EMOCAO = {
+  neutro:'num tom de conversa normal', satisfeito:'satisfeito, com um sorriso na voz', rindo:'rindo de leve, à vontade',
+  surpreso:'surpreso, como quem foi pego por uma boa pergunta', pensativo:'pensativo, devagar, pesando as palavras',
+  desconfiado:'desconfiado, com um pé atrás', preocupado:'preocupado, num tom mais baixo e sério',
+  irritado:'irritado, seco e firme', impaciente:'com pressa, seco e impaciente'
+};
+/* tom da fala: emoção da resposta ou, sem ela, o humor (no início da visita, o humor inicial do cliente) */
+function tomAtual(){
+  if (G) return (G.emocao && TOM_EMOCAO[G.emocao]) || TOM_HUMOR[humor(G.interesse)];
+  const p = KB.personas[($('selPersona') && $('selPersona').value) || 'A'];
+  return TOM_HUMOR[humor(p ? p.interesse : 30)];
+}
+/* instrução de estilo para o modelo de voz: vai em campo separado e NÃO é lida em voz alta */
+function estiloTTS(tipo){
+  if (tipo !== 'produtor') return 'Você é a voz de um narrador. Leia o texto do usuário em português do Brasil, em tom neutro e claro. Leia somente o texto, sem acrescentar nada.';
+  return `Você é a voz de ${personalidade().tts}, conversando na fazenda, ${tomAtual()}. Leia o texto do usuário em português do Brasil, de forma natural, com as pausas e a entonação de uma conversa de verdade. Leia somente o texto, sem dizer quem você é e sem acrescentar nada.`;
+}
+const ADAPTA_TTS = { semSistema:false };
+async function gerarAudioIA(txt, tipo){
+  const chave = provedorVoz() + '|' + tipo + '|' + personalidade().nome + '|' + tomAtual() + '|' + txt;
+  if (cacheAudio.has(chave)) return cacheAudio.get(chave);
+  if (pendentesAudio.has(chave)) return pendentesAudio.get(chave);
+  const pedido = provedorVoz() === 'azure' ? gerarAudioAzure(txt, tipo, chave) : gerarAudioIA2(txt, tipo, chave);
+  pendentesAudio.set(chave, pedido);
+  try { return await pedido; } finally { pendentesAudio.delete(chave); }
+}
+const pendentesAudio = new Map();
+/* ---- voz da Microsoft (Azure), pelo Apps Script, que guarda a chave ---- */
+const EMO_PROSODIA = { irritado:{ rate:8, pitch:-2 }, impaciente:{ rate:10, pitch:0 }, preocupado:{ rate:-8, pitch:-4 }, pensativo:{ rate:-10, pitch:0 },
+  satisfeito:{ rate:2, pitch:4 }, rindo:{ rate:4, pitch:6 }, surpreso:{ rate:4, pitch:8 }, desconfiado:{ rate:-4, pitch:-2 }, neutro:{ rate:0, pitch:0 } };
+const HUMOR_EMO = { impaciente:'impaciente', desconfiado:'desconfiado', interessado:'neutro', animado:'satisfeito' };
+function emocaoAtual(){
+  if (G) return G.emocao || HUMOR_EMO[humor(G.interesse)];
+  const p = KB.personas[($('selPersona') && $('selPersona').value) || 'A'];
+  return HUMOR_EMO[humor(p ? p.interesse : 30)];
+}
+async function gerarAudioAzure(txt, tipo, chave){
+  if (!S.envio) throw new Error('a voz da Microsoft precisa do link do Apps Script');
+  if (Date.now() < pausaIAAte) throw new Error('limite');
+  const az = tipo === 'produtor' ? personalidade().azure : { voz:'pt-BR-FranciscaNeural', rate:0, pitch:0 };
+  const e = tipo === 'produtor' ? (EMO_PROSODIA[emocaoAtual()] || {}) : {};
+  const pedido = { token: ENVIO_TOKEN, acao:'voz', texto: txt, voz: az.voz, rate: (az.rate || 0) + (e.rate || 0), pitch: (az.pitch || 0) + (e.pitch || 0) };
+  let ultimo = '';
+  for (let tent = 0; tent < 2; tent++){
+    let d;
+    try { d = await (await fetch(S.envio, { method:'POST', body: JSON.stringify(pedido) })).json(); }
+    catch(err){ ultimo = 'sem conexão com o script'; await espera(800); continue; }
+    if (typeof d.status !== 'number') throw new Error(d.erro === 'token' ? 'código do script não confere' : 'o Apps Script ainda não tem a versão com a voz da Microsoft');
+    if (d.status === 200 && d.audio){
+      const bin = atob(d.audio), bytes = new Uint8Array(bin.length);
+      for (let i = 0; i < bin.length; i++) bytes[i] = bin.charCodeAt(i);
+      const buf = await abrirAudio().decodeAudioData(bytes.buffer);
+      cacheAudio.set(chave, buf); S.modeloVoz = 'Microsoft ' + (d.voz || az.voz).replace(/^pt-BR-|Neural$/g, '');
+      return buf;
+    }
+    if (d.status === 429){ pausaIAAte = Date.now() + 30000; throw new Error('limite'); }
+    if (d.status === 500 || d.status === 401 || d.status === 403) throw new Error(d.erro || 'chave da Microsoft não aceita');
+    ultimo = d.erro || ('erro ' + d.status); await espera(800);
+  }
+  throw new Error(ultimo || 'voz da Microsoft indisponível');
+}
+async function gerarAudioIA2(txt, tipo, chave){
+  const body = { contents:[{ role:'user', parts:[{ text: txt }] }],
+    generationConfig:{ responseModalities:['AUDIO'], speechConfig:{ voiceConfig:{ prebuiltVoiceConfig:{ voiceName: tipo === 'produtor' ? personalidade().vozIA : (VOZ_IA[tipo] || 'Kore') } } } } };
+  let ultimo = '';
+  /* modelo que não existe (404/400): tenta o próximo; IA ocupada (429/5xx): uma nova tentativa e desiste,
+     para a voz do navegador entrar rápido */
+  if (!ADAPTA_TTS.semSistema) body.systemInstruction = { parts:[{ text: estiloTTS(tipo) }] };
+  if (Date.now() < pausaIAAte) throw new Error('limite');
+  await descobrirTTS();
+  let tentativas = 0;
+  for (let k = (modeloTTS || 0); k < MODELOS_TTS.length && tentativas < 3; ){
+    const m = MODELOS_TTS[k];
+    {
+      let r;
+      try { r = await chamaGemini(`models/${m}:generateContent`, body); }
+      catch(e){ ultimo = 'rede'; tentativas++; continue; }
+      if (r.status === 412){ ultimo = await r.text(); break; }
+      if (r.status === 500){ const t = motivoErro(await r.text()); if (/chave do Gemini/i.test(t)){ ultimo = 'a chave do Gemini não está guardada no Apps Script'; break; } ultimo = t; tentativas++; continue; }
+      if (r.status === 400 || r.status === 403){ const t = await r.text(); if (/API key|PERMISSION|permission/i.test(t)){ ultimo = 'chave sem permissão para voz'; break; }
+        if (body.systemInstruction){ delete body.systemInstruction; ADAPTA_TTS.semSistema = true; continue; }   // modelo não aceita instrução: manda só a fala
+        ultimo = 'modelo recusou o pedido'; k++; continue; }
+      if (r.status === 404){ ultimo = 'modelo de voz não encontrado'; k++; continue; }
+      if (r.status === 429){ ultimo = 'limite'; tentativas++; if (tentativas >= 2){ pausaIAAte = Date.now() + 40000; break; } await espera(1500); continue; }
+      if (!r.ok){ ultimo = 'status ' + r.status; tentativas++; if (tentativas < 3) await espera(700 * tentativas); continue; }
+      modeloTTS = k; S.modeloVoz = m;
+      const d = await r.json();
+      const parte = d.candidates?.[0]?.content?.parts?.find(p => p.inlineData || p.inline_data);
+      const dados = parte && (parte.inlineData || parte.inline_data);
+      if (!dados || !dados.data){ ultimo = 'sem áudio'; tentativas++; continue; }
+      const taxa = +((dados.mimeType || dados.mime_type || '').match(/rate=(\d+)/) || [0, 24000])[1];
+      const bin = atob(dados.data), n = bin.length >> 1, pcm = new Float32Array(n);
+      for (let i = 0; i < n; i++){ let v = bin.charCodeAt(2*i) | (bin.charCodeAt(2*i+1) << 8); if (v >= 32768) v -= 65536; pcm[i] = v / 32768; }
+      const ctx = abrirAudio(); const buf = ctx.createBuffer(1, n, taxa); buf.copyToChannel(pcm, 0);
+      cacheAudio.set(chave, buf);
+      return buf;
+    }
+  }
+  throw new Error(ultimo || 'indisponível');
+}
+function tocarBuffer(buf, tipo, txt){
+  return new Promise(res => {
+    const ctx = abrirAudio();
+    const src = ctx.createBufferSource(); src.buffer = buf;
+    const an = ctx.createAnalyser(); an.fftSize = 512;
+    src.connect(an); an.connect(ctx.destination);
+    fonteAtual = src;
+    const doProdutor = tipo === 'produtor';
+    const prod = $('produtor'), boca = prod && prod.querySelector('.boca-aberta');
+    if (doProdutor){ produtorFalando(true, txt); if (prod) prod.classList.add('fala-audio'); }
+    const amostras = new Uint8Array(an.fftSize);
+    let ativo = true;
+    const quadro = () => {
+      if (!ativo) return;
+      if (doProdutor && boca){
+        an.getByteTimeDomainData(amostras);
+        let soma = 0; for (let i = 0; i < amostras.length; i++){ const x = (amostras[i] - 128) / 128; soma += x * x; }
+        const abertura = Math.min(1, Math.max(0, Math.sqrt(soma / amostras.length) * 4.5 - 0.04));
+        boca.style.transform = `scaleY(${(0.15 + abertura * 0.95).toFixed(2)})`;
+      }
+      requestAnimationFrame(quadro);
+    };
+    requestAnimationFrame(quadro);
+    src.onended = () => {
+      ativo = false; if (fonteAtual === src) fonteAtual = null;
+      if (doProdutor){ produtorFalando(false); if (prod) prod.classList.remove('fala-audio'); if (boca) boca.style.transform = ''; }
+      res();
+    };
+    src.start();
+  });
+}
+
+/* --- voz do navegador --- */
+function falarNavegador(txt, tipo){
+  return new Promise(res => {
+    if (!TEM_VOZ_NAV){ if (tipo === 'produtor') falaSimulada(txt); return res(); }
+    const voz = escolherVoz(tipo);
+    /* frases curtas: o Chrome corta falas longas no meio */
+    const frases = String(txt).replace(/\s+/g,' ').match(/[^.!?]+[.!?]*\s*/g) || [txt];
+    const doProdutor = tipo === 'produtor';
+    frases.forEach((f, i) => {
+      const u = new SpeechSynthesisUtterance(f.trim());
+      u.lang = 'pt-BR'; if (voz) u.voice = voz;
+      if (doProdutor){ const pn = personalidade().nav; u.pitch = pn.pitch; u.rate = pn.rate; } else u.rate = 1.05;
+      if (doProdutor && i === 0) u.onstart = () => produtorFalando(true, txt);
+      if (i === frases.length - 1) u.onend = u.onerror = () => { if (doProdutor) produtorFalando(false); res(); };
+      speechSynthesis.speak(u);
+    });
+  });
+}
+
+/* --- fila: as falas automáticas tocam em ordem; o botão de ouvir interrompe e toca na hora --- */
+let fila = [], tocando = false, elFalando = null, geracao = 0;
+function calarVoz(){
+  geracao++; fila = []; tocando = false;
+  if (fonteAtual){ try { fonteAtual.onended = null; fonteAtual.stop(); } catch(e){} fonteAtual = null; }
+  if (TEM_VOZ_NAV) speechSynthesis.cancel();
+  const prod = $('produtor');
+  if (prod){ prod.classList.remove('fala-audio'); const b = prod.querySelector('.boca-aberta'); if (b) b.style.transform = ''; }
+  if (typeof produtorFalando === 'function' && prod) produtorFalando(false);
+  if (elFalando){ elFalando.classList.remove('falando'); elFalando = null; }
+}
+function enfileirarFala(txt, tipo, el){
+  if (!TEM_VOZ || !txt) return;
+  const item = { txt, tipo, el };
+  if (usarVozIA()){ item.ia = true; item.audio = gerarAudioIA(txt, tipo).catch(e => { item.erro = e.message; return null; }); }
+  fila.push(item);
+  if (!tocando) proximaFala();
+}
+async function proximaFala(){
+  const g = geracao;
+  const item = fila.shift();
+  if (!item){ tocando = false; return; }
+  tocando = true;
+  if (item.el){ elFalando = item.el; item.el.classList.add('falando'); }
+  const buf = item.audio ? await item.audio : null;
+  if (g !== geracao) return;
+  if (buf){ await tocarBuffer(buf, item.tipo, item.txt); avisoVoz(''); }
+  else if (item.ia){
+    /* a voz natural não respondeu: segue com a voz do navegador até o fim da visita, para não alternar */
+    vozNavegadorNaVisita = true; motivoVoz = item.erro || 'sem resposta';
+    avisoVoz(`A voz natural (${provedorVoz() === 'azure' ? 'Microsoft' : 'Gemini'}) não respondeu (${motivoVoz === 'limite' ? 'limite de uso da chave' : motivoVoz}). Usando a voz do navegador nesta visita.`);
+    fila.forEach(f => { f.ia = false; f.audio = null; });
+    await falarNavegador(item.txt, item.tipo);
+  }
+  else await falarNavegador(item.txt, item.tipo);
+  if (g !== geracao) return;
+  if (item.el){ item.el.classList.remove('falando'); if (elFalando === item.el) elFalando = null; }
+  proximaFala();
+}
+function falarTexto(txt, tipo, el){ calarVoz(); enfileirarFala(txt, tipo, el); }
+
+function botaoOuvir(txt, tipo, el){
+  const b = document.createElement('button');
+  b.type = 'button'; b.className = 'ouvir'; b.title = 'Ouvir'; b.setAttribute('aria-label', 'Ouvir esta mensagem');
+  b.innerHTML = '<svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path fill="currentColor" d="M4 9h3.5L12 5v14l-4.5-4H4z"/><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" d="M15.5 9a4 4 0 0 1 0 6M18 6.5a7.5 7.5 0 0 1 0 11"/></svg>';
+  b.onclick = () => falarTexto(txt, tipo, el);
+  return b;
+}
+function atualizaBotaoVoz(){
+  const b = $('btnVoz'); if (!b) return;
+  b.hidden = !TEM_VOZ; b.setAttribute('aria-pressed', String(vozLigada));
+  b.querySelector('span').textContent = vozLigada ? 'Voz ligada' : 'Voz desligada';
+}
+
+function addMsg(who, text, delta, ico){
+  const d = document.createElement('div');
+  d.className = 'msg ' + who;
+  if (who === 'me' || who === 'cli'){
+    const w = document.createElement('div'); w.className = 'who';
+    const cor = who === 'cli' ? HUMOR_COR[humor(G.interesse)] : '#5A5550';
+    w.innerHTML = `<span class="ini" style="background:${cor}">${who === 'cli' ? 'PR' : 'VC'}</span>${who === 'cli' ? 'Produtor' : 'Você'}`;
+    if (typeof delta === 'number' && delta !== 0){
+      const s = document.createElement('span'); s.className = 'delta ' + (delta > 0 ? 'up' : 'down');
+      s.textContent = (delta > 0 ? '▲ +' : '▼ ') + delta; w.appendChild(s);
+    }
+    if (who === 'cli' && TEM_VOZ) w.appendChild(botaoOuvir(text, 'produtor', d));
+    d.appendChild(w); d.appendChild(document.createTextNode(text));
+  } else if (who === 'evt'){
+    d.innerHTML = icone(ico, 18, '#8A5800') + `<span>${esc(text)}</span>`;
+    if (TEM_VOZ) d.appendChild(botaoOuvir(text, 'narrador', d));
+  } else d.textContent = text;
+  $('chat').appendChild(d); $('chat').scrollTop = $('chat').scrollHeight;
+  if (who === 'cli' && (!vozLigada || !TEM_VOZ)) falaSimulada(text);
+  if (vozLigada && (who === 'cli' || who === 'evt')) enfileirarFala(text, who === 'cli' ? 'produtor' : 'narrador', d);
+}
+
+/* ===== produtor animado: postura, fala (boca + legenda) e reações ===== */
+const POSE_HUMOR = { impaciente:'cruzado', desconfiado:'cintura', interessado:'neutro', animado:'aberto' };
+const POSE_EVENTO = { fone:'telefone', banco:'telefone', chuva:'ceu', pessoa:'olhaLado', doc:'papel' };
+function poseProdutor(){
+  const el = $('produtor'); if (!el || !G) return;
+  el.dataset.humor = humor(G.interesse);
+  el.dataset.pose = G.fim ? (G.resultado === 'win' ? 'aperto' : 'vira')
+    : G.toast ? (POSE_EVENTO[G.toast.ico] || POSE_HUMOR[humor(G.interesse)])
+    : G.gesto ? G.gesto
+    : G.pensando ? 'queixo'
+    : G.acao ? G.acao
+    : POSE_HUMOR[humor(G.interesse)];
+  /* distância e inclinação contínuas: perto e inclinado para frente com interesse alto; recuado e de lado com interesse baixo */
+  const v = (G.interesse - 50) / 50, p = el.querySelector('.pr-postura');
+  if (p && !G.fim) p.style.transform = `translate(${(v < 0 ? v * 10 : 0).toFixed(1)}px, ${(-v * 4).toFixed(1)}px) scale(${(1 + v * 0.07).toFixed(3)}, ${(1 + v * 0.06).toFixed(3)})`;
+}
+/* gestos espontâneos enquanto espera a próxima pergunta */
+setInterval(() => {
+  const el = $('produtor');
+  if (!el || !G || G.fim || G.toast || G.pensando || G.acao || el.classList.contains('fala') || !$('sim').classList.contains('playing')) return;
+  if (Math.random() < 0.35) return;
+  const h = humor(G.interesse);
+  const tempo = (ms, fim) => setTimeout(() => { fim(); poseProdutor(); }, ms);
+  if (h === 'impaciente'){
+    if (Math.random() < 0.55){ G.acao = 'relogio'; poseProdutor(); tempo(2400, () => { G.acao = null; }); }
+    else { el.classList.add('olhaLavoura'); tempo(2600, () => el.classList.remove('olhaLavoura')); }
+  } else if (h === 'desconfiado'){
+    G.acao = 'queixo'; poseProdutor(); tempo(3000, () => { G.acao = null; });
+  } else if (h === 'interessado'){
+    el.classList.add('inclina'); tempo(2200, () => el.classList.remove('inclina'));
+  } else { el.classList.add('acena'); tempo(1200, () => el.classList.remove('acena')); }
+}, 6500);
+let falaTimer = null, legendaTimer = null;
+function produtorFalando(on, txt){
+  const el = $('produtor'), lg = $('legenda');
+  clearTimeout(falaTimer);
+  if (el) el.classList.toggle('fala', on);
+  if (!lg) return;
+  clearTimeout(legendaTimer);
+  if (on && txt){ lg.textContent = txt.length > 120 ? txt.slice(0, txt.lastIndexOf(' ', 117)) + '...' : txt; lg.classList.add('on'); }
+  if (!on) legendaTimer = setTimeout(() => lg.classList.remove('on'), 3500);
+}
+function falaSimulada(txt){   // sem voz: a boca mexe pelo tempo aproximado da leitura
+  produtorFalando(true, txt);
+  falaTimer = setTimeout(() => produtorFalando(false), Math.min(7000, Math.max(1400, txt.length * 55)));
+}
+function reacaoProdutor(delta){
+  const el = $('produtor'); if (!el || !delta) return;
+  const c = delta >= 6 ? 'acena' : delta <= -6 ? 'nega' : null; if (!c) return;
+  movimento(c);
+}
+function movimento(c, ms = 1200){
+  const el = $('produtor'); if (!el) return;
+  el.classList.remove('acena', 'nega'); void el.getBoundingClientRect(); el.classList.add(c);
+  setTimeout(() => el.classList.remove(c), ms);
+}
+/* emoção e gesto de cada resposta: a IA escolhe; no modo demonstração vem do interesse */
+const GESTO_POSE = { coca_cabeca:'coca', aponta_maquina:'aponta', da_de_ombros:'ombros', cruza_bracos:'cruzado', olha_relogio:'relogio', mao_no_queixo:'queixo', abre_maos:'aberto' };
+let emocaoTimer = null, gestoTimer = null;
+function emocaoDemo(r, delta){
+  if (r.aceitou_proximo_passo) return 'satisfeito';
+  if (r.revelou_dor) return 'preocupado';
+  if (delta >= 12) return 'satisfeito';
+  if (delta >= 5) return 'pensativo';
+  if (delta <= -10) return 'irritado';
+  if (delta <= -4) return 'desconfiado';
+  return humor(G.interesse) === 'impaciente' ? 'impaciente' : 'neutro';
+}
+function gestoDemo(r, delta){
+  if (r.revelou_dor) return 'coca_cabeca';
+  if (delta >= 12) return 'acena';
+  if (delta <= -10) return 'balanca_cabeca';
+  if (delta <= -4) return Math.random() < .5 ? 'da_de_ombros' : 'nenhum';
+  return 'nenhum';
+}
+function reagir(r, delta){
+  const el = $('produtor'); if (!el) return;
+  const emo = r.emocao || emocaoDemo(r, delta), gesto = r.gesto || gestoDemo(r, delta);
+  G.emocao = emo;
+  el.dataset.emocao = emo;
+  clearTimeout(emocaoTimer);
+  emocaoTimer = setTimeout(() => { if ($('produtor')) delete $('produtor').dataset.emocao; if (G) G.emocao = null; }, 9000);
+  clearTimeout(gestoTimer);
+  if (gesto === 'acena') movimento('acena');
+  else if (gesto === 'balanca_cabeca') movimento('nega');
+  else if (GESTO_POSE[gesto]){ G.gesto = GESTO_POSE[gesto]; poseProdutor(); gestoTimer = setTimeout(() => { if (G){ G.gesto = null; poseProdutor(); } }, 3200); }
+  else reacaoProdutor(delta);
+}
+
+/* vida: piscar irregular (às vezes duas vezes) e olhar com pequenos movimentos */
+(function vida(){
+  const piscar = () => {
+    const el = $('produtor');
+    if (el){ el.classList.remove('pisca'); void el.getBoundingClientRect(); el.classList.add('pisca'); setTimeout(() => el.classList.remove('pisca'), 180);
+      if (Math.random() < .2) setTimeout(() => { el.classList.remove('pisca'); void el.getBoundingClientRect(); el.classList.add('pisca'); setTimeout(() => el.classList.remove('pisca'), 180); }, 260); }
+    setTimeout(piscar, 1800 + Math.random() * 4200);
+  };
+  const olhar = () => {
+    const el = $('produtor'), sc = el && el.querySelector('.sacada');
+    if (sc){
+      const fixo = el.classList.contains('escutando') || el.classList.contains('fala');
+      const dx = fixo ? (Math.random() - .5) * .8 : (Math.random() - .5) * 2.2, dy = fixo ? 0 : (Math.random() - .5) * .9;
+      sc.style.transform = `translate(${dx.toFixed(2)}px, ${dy.toFixed(2)}px)`;
+    }
+    setTimeout(olhar, 700 + Math.random() * 2300);
+  };
+  setTimeout(piscar, 1500); setTimeout(olhar, 900);
+})();
+
+/* escuta: enquanto o vendedor digita ou fala, o produtor presta atenção */
+let escutaTimer = null, escutaDesde = 0, escutaGesto = 0;
+function escutando(){
+  const el = $('produtor'); if (!el || !G || G.fim) return;
+  if (!el.classList.contains('escutando')){ el.classList.add('escutando'); escutaDesde = Date.now(); }
+  clearTimeout(escutaTimer);
+  escutaTimer = setTimeout(() => el.classList.remove('escutando'), 1700);
+  const agora = Date.now(), h = humor(G.interesse);
+  if (agora - escutaGesto > 3500 && (h === 'interessado' || h === 'animado') && Math.random() < .5){ escutaGesto = agora; movimento('acena', 1100); }
+  if (h === 'impaciente' && agora - escutaDesde > 9000 && agora - escutaGesto > 9000 && !G.acao){
+    escutaGesto = agora; G.acao = 'relogio'; poseProdutor(); setTimeout(() => { if (G){ G.acao = null; poseProdutor(); } }, 2200);
+  }
+}
+$('chatInput').addEventListener('input', escutando);
+setInterval(() => { if (typeof ouvindo !== 'undefined' && ouvindo) escutando(); }, 600);
+
+function updHud(){
+  const v = G.interesse, h = humor(v);
+  if (!$('cenaFundo') || G.turno === 0){
+    $('cena').innerHTML = '<div class="cena-fundo" id="cenaFundo"></div>' + produtorHTML() + '<div id="cenaToast"></div><div class="legenda" id="legenda" aria-hidden="true"></div>';
+  }
+  $('cenaFundo').innerHTML = cenaSVG({ epoca:G.epocaKey, persona:G.personaKey, clima:G.clima });
+  $('cena').querySelectorAll('.cena-fundo svg, .produtor').forEach(v => v.setAttribute('preserveAspectRatio', 'xMidYMid slice'));
+  $('cenaToast').innerHTML = G.toast ? `<div class="toast">${icone(G.toast.ico, 18, '#8A5800')}<span>${esc(G.toast.txt)}</span></div>` : '';
+  poseProdutor();
+  $('prodLocal').textContent = `${G.persona.fazenda} · ${G.epoca.nome}${G.demo ? ' · demonstração' : ''}`;
+  $('silh').innerHTML = silhueta(HUMOR_COR[h]);
+  $('gauge').innerHTML = medidor(v);
+  $('humorTxt').textContent = `${HUMOR_TXT[h]} · ${v}`;
+  $('humorTxt').style.color = HUMOR_COR[h];
+  $('chipDor').textContent = G.dor ? 'Dor: descoberta' : 'Dor: escondida';
+  $('chipDor').classList.toggle('ok', G.dor);
+  $('chipTempo').textContent = `Perguntas: ${G.turno} de ${G.limite}`;
+  $('chipDemo').hidden = !G.demo;
+  const tc = G.tec; $('chipTec').textContent = `Máquina: ${tc.perguntas} de 3` + (tc.certo + tc.parcial + tc.errado + tc.nao_sabe ? ` · ✓${tc.certo + tc.parcial} ✗${tc.errado}${tc.nao_sabe ? ' ?' + tc.nao_sabe : ''}` : '');
+  $('chipTec').classList.toggle('ok', tc.certo + tc.parcial > 0 && !tc.errado);
+}
+
+$('btnStart').onclick = () => {
+  const demo = $('chkDemo').checked || !temIA();
+  if (!temIA()) $('chkDemo').checked = true;
+  $('avisoDemo').hidden = temIA();
+  const pk = $('selPersona').value, ek = $('selEpoca').value;
+  const persona = KB.personas[pk], epoca = KB.epocas[ek];
+  const turma = document.body.classList.contains('turma');
+  if (turma && (!$('grpNome').value.trim() || !$('grpInt').value.trim())){ alert('Preencha o nome do grupo e os integrantes antes de começar.'); return; }
+  const evIdx = turma ? cenarioDoGrupo(+$('grpNum').value).ev : Math.floor(Math.random()*KB.eventos.length);
+  vozNavegadorNaVisita = false; motivoVoz = ''; avisoVoz('');   // cada visita tenta a voz natural de novo
+  G = { demo, tec:{ perguntas:0, certo:0, parcial:0, errado:0, nao_sabe:0 }, tecPendente:null, personaKey:pk, epocaKey:ek, persona, epoca, limite:parseInt($('selLimite').value,10), turno:0,
+        interesse:persona.interesse, spin:{S:0,P:0,I:0,N:0}, dor:false, fim:false, clima:'', toast:null, sSeguidas:0,
+        hist:[{ role:'model', parts:[{ text: persona.abertura }] }],
+        eventoTurno: turma ? 4 : ($('chkEvento').checked ? 3 + Math.floor(Math.random()*3) : -1),
+        evento: KB.eventos[evIdx], eventoIco: EVENTO_ICO[evIdx] || 'doc', pendenteNarrador:'' };
+  $('prodNome').textContent = `${PERSONALIDADE[G.personaKey].titulo} · ${persona.nome.replace(/^[A-D] · /, '')}`;
+  $('prodLocal').textContent = persona.fazenda;
+  $('fichaMini').innerHTML = fichaHTML(persona, epoca);
+  $('chat').innerHTML = ''; $('evalOut').innerHTML = ''; $('evalOverlay').hidden = true;
+  $('sim').classList.add('playing'); document.body.classList.add('jogando');
+  updHud();
+  addMsg('sys', `Você chegou na ${persona.fazenda}.` + (demo ? ' Modo demonstração: respostas prontas, sem IA.' : ''));
+  addMsg('cli', persona.abertura);
+  $('chatInput').disabled = false; $('btnSend').disabled = false; $('btnEval').disabled = false;
+  $('chatInput').focus();
+};
+$('btnNova').onclick = () => {
+  calarVoz();
+  $('sim').classList.remove('playing'); document.body.classList.remove('jogando');
+  $('evalOverlay').hidden = true; G = null; renderFicha();
+};
+document.querySelectorAll('.tab').forEach(t => t.addEventListener('click', () => {
+  document.body.classList.toggle('jogando', t.dataset.tab === 'sim' && $('sim').classList.contains('playing'));
+}));
+
+function terminar(tipo, texto){
+  pararVoz();
+  G.fim = true; G.resultado = tipo; G.gesto = null;
+  poseProdutor();
+  if ($('produtor')){ clearTimeout(emocaoTimer); $('produtor').dataset.emocao = tipo === 'win' ? 'rindo' : 'impaciente'; }
+  $('chatInput').disabled = true; $('btnSend').disabled = true;
+  const d = document.createElement('div');
+  d.className = 'fimcard ' + (tipo === 'win' ? 'win' : 'lose');
+  d.innerHTML = icone(tipo === 'win' ? 'check' : 'x', 28) + `<span>${esc(texto)}</span>`;
+  $('chat').appendChild(d); $('chat').scrollTop = $('chat').scrollHeight;
+  setTimeout(() => $('btnEval').click(), 900);
+}
+
+/* palavrão ou ofensa ao produtor: encerra a visita, independente da IA */
+const RX_OFENSA = /\b(f[ou]d(e|er|a|endo|ido|ida)|fod[ae]\s*-?\s*se|vai\s*(se|te|s)?\s*f[ou]d|vais?\s*e\s*f[ou]d|porra|caralh\w*|cu|merda|bosta|arrombad\w*|filh[oa]\s*d[ae]\s*puta|fdp|puta|put[ao]\s*que|vagabund\w*|idiota|imbecil|otari\w*|babaca|cuzao|desgra[cç]\w*|corno|safad\w*|vtnc|vsf|pqp|tnc|tomar?\s*no\s*cu|pau\s*no\s*cu)\b/;
+function ofensivo(t){ return RX_OFENSA.test(t.toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '').replace(/\s+/g, ' ')); }
+const FALAS_OFENDIDO = ['Opa, aí não. Comigo não se fala assim. Pode ir embora da minha fazenda.', 'Que isso, rapaz? Respeito é o mínimo. A conversa acabou aqui.', 'Olha o respeito! Pode pegar o carro e ir embora. Não quero mais conversa.'];
+
+async function send(){
+  pararVoz(); calarVoz();
+  const t = $('chatInput').value.trim();
+  if (!t || !G || G.fim) return;
+  $('chatInput').value = '';
+  G.turno++;
+  addMsg('me', t);
+  if (ofensivo(t)){
+    const fala = FALAS_OFENDIDO[G.turno % FALAS_OFENDIDO.length];
+    G.ofensa = true;
+    G.hist.push({ role:'user', parts:[{ text: t }] }, { role:'model', parts:[{ text: fala }] });
+    const delta = -G.interesse; G.interesse = 0;
+    reagir({ emocao:'irritado', gesto:'balanca_cabeca' }, delta);
+    addMsg('cli', fala, delta);
+    updHud();
+    return terminar('lose', 'O produtor encerrou a visita: o vendedor foi desrespeitoso.');
+  }
+  const pedirTec = !G.demo && G.tec.perguntas < 3 && [4, 8, 12].includes(G.turno) && G.turno < G.limite;
+  let texto = `${t}\n\n(Interesse atual: ${G.interesse}. Pergunta ${G.turno} de ${G.limite}.${pedirTec ? ' Nesta resposta, faça uma pergunta técnica sobre a máquina, de um tema ainda não perguntado.' : ''})`;
+  if (G.pendenteNarrador){ texto = `[NARRADOR] ${G.pendenteNarrador}\n\n` + texto; G.pendenteNarrador = ''; }
+  G.hist.push({ role:'user', parts:[{ text: texto }] });
+  busy($('btnSend'), true, '');
+  G.pensando = true; G.gesto = null; clearTimeout(gestoTimer); clearTimeout(escutaTimer); if ($('produtor')) $('produtor').classList.remove('escutando'); poseProdutor();
+  try {
+    const contents = [{ role:'user', parts:[{ text:'(O vendedor chega na fazenda.)' }] }, ...G.hist];
+    const r = G.demo ? (await new Promise(ok => setTimeout(ok, 450)), demoTurn(t))
+                     : await gemini({ system: simSystem(), contents, json:true, schema:TURN_SCHEMA, temperature:0.8, rapido:true });
+    G.pensando = false;
+    if (G.toast && G.turno > G.eventoTurno + 1) G.toast = null;
+    G.hist.push({ role:'model', parts:[{ text: r.fala }] });
+    const bruto = Number.isFinite(+r.interesse) ? Math.round(+r.interesse) : G.interesse;
+    const novo = Math.max(0, Math.min(100, G.interesse + Math.max(-15, Math.min(15, bruto - G.interesse))));   // no máximo ±15 por fala
+    const delta = novo - G.interesse; G.interesse = novo;
+    if (G.demo && r.tipo === 'ARGUMENTO' && G.spin.I === 0) G.argCedo = true;
+    if (G.demo && delta > (G.melhorDelta || 0)){ G.melhorDelta = delta; G.melhor = t; }
+    if (G.spin[r.tipo] !== undefined) G.spin[r.tipo]++;
+    if (r.revelou_dor) G.dor = true;
+    contaTec(r);
+    reagir(r, delta);
+    addMsg('cli', r.fala, delta);
+    let fim = null;
+    if (r.aceitou_proximo_passo) fim = ['win', 'O produtor aceitou o próximo passo. Visita ganha.'];
+    else if (r.encerrou || G.interesse < 10) fim = ['lose', 'O produtor encerrou a visita. O interesse esfriou.'];
+    else if (G.turno >= G.limite) fim = ['lose', 'O tempo acabou: o produtor precisou voltar para a lavoura.'];
+    else if (G.turno === G.eventoTurno){
+      addMsg('evt', G.evento.txt, null, G.eventoIco);
+      G.pendenteNarrador = G.evento.ia; G.toast = { ico:G.eventoIco, txt:G.evento.txt };
+      if (G.evento.clima) G.clima = G.evento.clima;
+    }
+    updHud();
+    busy($('btnSend'), false);
+    if (fim) return terminar(fim[0], fim[1]);
+  } catch(e){ G.pensando = false; poseProdutor(); addMsg('sys', e.message); G.hist.pop(); G.turno--; busy($('btnSend'), false); }
+  if (!G.fim) $('chatInput').focus();
+}
+$('btnSend').onclick = send;
+$('chatInput').addEventListener('keydown', e => { if (e.key === 'Enter' && !e.shiftKey){ e.preventDefault(); send(); } });
+
+/* ===== voz: ditado pelo microfone =====
+   1º caminho: reconhecimento de fala do navegador (Chrome/Edge), grátis e ao vivo.
+   2º caminho (qualquer navegador, ou se o 1º falhar): grava o áudio e o Gemini transcreve. */
+const Reconhecedor = window.SpeechRecognition || window.webkitSpeechRecognition;
+let rec = null, gravador = null, ouvindo = false, nativoFalhou = false;
+function micVisual(on, dica){
+  ouvindo = on; $('btnMic').classList.toggle('ouvindo', on);
+  $('btnMic').querySelector('span').textContent = on ? 'Parar' : 'Falar';
+  if (dica !== undefined) $('vozDica').textContent = dica;
+}
+function pararVoz(){
+  if (!ouvindo) return;
+  if (rec){ try { rec.stop(); } catch(e){} }
+  if (gravador && gravador.state === 'recording'){ try { gravador.stop(); } catch(e){} }
+}
+function juntar(base, novo){ return [base, (novo || '').trim()].filter(Boolean).join(' '); }
+
+function falarNativo(){
+  rec = new Reconhecedor(); gravador = null;
+  rec.lang = 'pt-BR'; rec.continuous = true; rec.interimResults = true;
+  const base = $('chatInput').value.trim(); let final = '', erro = '';
+  rec.onstart = () => micVisual(true, 'Ouvindo... fale a pergunta. Clique em Parar, confira o texto e envie.');
+  rec.onresult = ev => {
+    let parcial = '';
+    for (let i = ev.resultIndex; i < ev.results.length; i++){
+      const tx = ev.results[i][0].transcript;
+      if (ev.results[i].isFinal) final += tx + ' '; else parcial += tx;
+    }
+    $('chatInput').value = juntar(base, final + parcial);
+  };
+  rec.onerror = ev => { erro = ev.error; };
+  rec.onend = () => {
+    rec = null;
+    if (erro === 'network' || erro === 'service-not-allowed' || erro === 'language-not-supported'){
+      nativoFalhou = true; micVisual(false); falarGemini(); return;
+    }
+    micVisual(false, erro === 'not-allowed' ? 'O navegador bloqueou o microfone. Clique no cadeado ao lado do endereço e permita o microfone.'
+      : erro === 'no-speech' ? 'Não ouvi nada. Clique em Falar e tente de novo, mais perto do microfone.'
+      : erro === 'audio-capture' ? 'Nenhum microfone encontrado neste computador.'
+      : $('chatInput').value.trim() ? 'Confira o texto e clique em Enviar.' : '');
+    $('chatInput').focus();
+  };
+  try { rec.start(); } catch(e){ rec = null; nativoFalhou = true; falarGemini(); }
+}
+
+async function falarGemini(){
+  if (!navigator.mediaDevices || !window.MediaRecorder){ $('vozDica').textContent = 'Este navegador não grava áudio. Use o Chrome ou o Edge, ou o ditado do Windows (tecla Windows + H).'; return; }
+  if (!temIA()){ $('vozDica').textContent = 'A voz neste navegador precisa da IA configurada. Use o Chrome ou o Edge, ou o ditado do Windows (tecla Windows + H).'; return; }
+  let stream;
+  try { stream = await navigator.mediaDevices.getUserMedia({ audio:true }); }
+  catch(e){ $('vozDica').textContent = e.name === 'NotFoundError' ? 'Nenhum microfone encontrado neste computador.' : 'O navegador bloqueou o microfone. Clique no cadeado ao lado do endereço e permita o microfone.'; return; }
+  const tipo = ['audio/ogg;codecs=opus','audio/webm;codecs=opus','audio/webm','audio/mp4'].find(t => MediaRecorder.isTypeSupported(t)) || '';
+  gravador = new MediaRecorder(stream, tipo ? { mimeType: tipo } : undefined);
+  const partes = [], inicio = Date.now();
+  gravador.ondataavailable = e => { if (e.data.size) partes.push(e.data); };
+  gravador.onstop = async () => {
+    stream.getTracks().forEach(t => t.stop());
+    micVisual(false, 'Transcrevendo a sua fala...');
+    if (Date.now() - inicio < 600){ $('vozDica').textContent = 'Muito curto. Clique em Falar, fale a pergunta e depois clique em Parar.'; return; }
+    const blob = new Blob(partes, { type: gravador.mimeType || tipo || 'audio/webm' });
+    const b64 = await new Promise(res => { const fr = new FileReader(); fr.onload = () => res(String(fr.result).split(',')[1]); fr.readAsDataURL(blob); });
+    const btn = $('btnMic'); btn.disabled = true;
+    try {
+      const txt = await gemini({ temperature:0, contents:[{ role:'user', parts:[
+        { inline_data:{ mime_type: blob.type.split(';')[0], data: b64 } },
+        { text:'Transcreva fielmente, em português do Brasil, o que a pessoa falou neste áudio. É um vendedor conversando com um produtor rural sobre um distribuidor de fertilizantes. Responda somente com o texto falado, sem comentários. Se não houver fala, responda apenas: [vazio]' } ] }] });
+      const limpo = txt.replace(/^["“]|["”]$/g,'').trim();
+      if (!limpo || /^\[vazio\]$/i.test(limpo)) $('vozDica').textContent = 'Não entendi a fala. Tente de novo, mais perto do microfone.';
+      else { $('chatInput').value = juntar($('chatInput').value.trim(), limpo); $('vozDica').textContent = 'Confira o texto e clique em Enviar.'; }
+    } catch(e){ $('vozDica').textContent = 'Não consegui transcrever: ' + e.message; }
+    btn.disabled = false; $('chatInput').focus();
+  };
+  gravador.start();
+  micVisual(true, 'Gravando... fale a pergunta e clique em Parar. O texto aparece em seguida.');
+}
+
+$('btnMic').hidden = false;
+$('vozTipo').value = ['nav', 'ia', 'azure'].includes(S.voz) ? S.voz : 'azure';
+$('vozTipo').addEventListener('change', () => { S.voz = $('vozTipo').value; falhasIA = 0; try { localStorage.setItem('argds60', JSON.stringify(S)); } catch(e){} });
+$('btnTestaVoz').onclick = async () => {
+  S.key = $('apiKey').value.trim() || S.key; S.voz = $('vozTipo').value; falhasIA = 0;
+  const frase = 'Bom dia! Olha, a cobertura do milho tá chegando e eu não posso ficar com máquina parada. O que você tem pra me mostrar?';
+  calarVoz(); abrirAudio(); vozNavegadorNaVisita = false;
+  if (!usarVozIA()){ $('cfgStatus').textContent = S.voz === 'nav' ? 'Tocando a voz do navegador.' : 'Sem chave ou sem o link do Apps Script: tocando a voz do navegador.'; falarNavegador(frase, 'produtor'); return; }
+  vozNavegadorNaVisita = false;
+  $('cfgStatus').textContent = 'Gerando a voz natural...';
+  try {
+    const buf = await gerarAudioIA(frase, 'produtor');
+    $('cfgStatus').textContent = `Voz natural funcionando (${provedorVoz() === 'azure' ? 'voz ' + S.modeloVoz : 'modelo ' + (S.modeloVoz || MODELOS_TTS[modeloTTS])}).`;
+    vozNavegadorNaVisita = false; tocarBuffer(buf, 'produtor', frase);
+  } catch(e){
+    $('cfgStatus').textContent = `A voz natural (${provedorVoz() === 'azure' ? 'Microsoft' : 'Gemini'}) não respondeu: ${e.message === 'limite' ? 'limite de uso da chave' : e.message}.${provedorVoz() === 'gemini' ? ' Modelos tentados: ' + MODELOS_TTS.join(', ') + '.' : ''} Tocando a voz do navegador.`;
+    falarNavegador(frase, 'produtor');
+  }
+};
+atualizaBotaoVoz();
+$('btnVoz').onclick = () => {
+  vozLigada = !vozLigada; if (!vozLigada) calarVoz();
+  try { localStorage.setItem('argds60_voz', vozLigada ? '1' : '0'); } catch(e){}
+  atualizaBotaoVoz();
+};
+if (!TEM_VOZ) $('btnOuvirFicha').hidden = true;
+$('btnOuvirFicha').onclick = () => falarTexto($('ficha').innerText, 'narrador');
+$('btnMic').onclick = () => {
+  if (ouvindo){ pararVoz(); return; }
+  calarVoz();
+  if ($('chatInput').disabled) return;
+  if (Reconhecedor && !nativoFalhou) falarNativo(); else falarGemini();
+};
+
+$('btnEval').onclick = async () => {
+  if (!G || G.hist.length < 2) return;
+  if (!G.fim){ G.fim = true; $('chatInput').disabled = true; $('btnSend').disabled = true; }
+  const transcript = G.hist.map(m => (m.role==='user' ? 'VENDEDOR: ' : 'PRODUTOR: ') + m.parts[0].text.replace(/\n\n\(Interesse atual.*\)$/s,'')).join('\n');
+  busy($('btnEval'), true, 'Avaliando');
+  try {
+    const r = G.demo ? avaliarDemo()
+      : await gemini({ system: evalSystem(), contents:[{ role:'user', parts:[{ text: transcript }] }], json:true, schema:EVAL_SCHEMA, temperature:0.2 });
+    Object.keys(CRIT_NOMES).forEach(k => { if (!r[k] || typeof r[k] !== 'object') r[k] = { nota:0, comentario:'(sem avaliação para este critério)' }; });
+    const ks = Object.keys(CRIT_NOMES), total = ks.reduce((t,k) => t + Math.max(0, Math.min(10, r[k].nota|0)), 0), pct = Math.round(total * 100 / (ks.length * 10));
+    const barra = k => { const v = Math.max(0, Math.min(10, r[k].nota|0)), cor = v >= 8 ? 'var(--good)' : v >= 5 ? '#C98A1B' : 'var(--red)';
+      return `<div class="crit"><div class="crit-top"><b>${CRIT_NOMES[k]}</b><span style="color:${cor}">${v}/10</span></div>
+        <div class="crit-bar"><div style="width:${v*10}%;background:${cor}"></div></div><p>${esc(r[k].comentario)}</p></div>`; };
+    $('evalOut').innerHTML = `<div class="card hl"><h3>Avaliação da visita · ${pct}/100 · interesse final ${G.interesse}</h3>
+      ${ks.map(barra).join('')}
+      <p style="margin:10px 0 0"><b>Melhor momento:</b> ${esc(r.melhor_momento)}</p>
+      <p style="margin:6px 0 0"><b>Principal ajuste:</b> ${esc(r.melhorar)}</p>
+      <p style="margin:6px 0 0"><b>Posicionamento sugerido:</b> ${esc(r.frase_sugerida)}</p>
+      <p class="note" style="margin:10px 0 0">A dor escondida era: ${esc(G.persona.dor)}</p>
+      ${S.envio ? '<p id="envioMsg" class="note" style="margin:12px 0 0"></p>' : '<p class="note" style="margin:12px 0 0">Baixe a imagem do resultado e entregue ao instrutor.</p>'}
+      <div class="row" style="margin-top:6px"><button class="btn" id="btnImg">Baixar imagem do resultado</button>${S.form ? '<button class="btn" id="btnForm">Enviar para o Forms</button>' : ''}</div>
+      <div class="row"><button class="btn sec ouvir-btn" id="btnOuvirAval" type="button"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path fill="currentColor" d="M4 9h3.5L12 5v14l-4.5-4H4z"/><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" d="M15.5 9a4 4 0 0 1 0 6M18 6.5a7.5 7.5 0 0 1 0 11"/></svg> Ouvir a avaliação</button><button class="btn sec" id="btnDeNovo">Jogar de novo</button><button class="btn sec" id="btnFechar">Ver a conversa</button></div></div>`;
+    $('evalOverlay').hidden = false;
+    $('btnDeNovo').onclick = () => { calarVoz(); $('btnStart').click(); };
+    if (!TEM_VOZ) $('btnOuvirAval').hidden = true;
+    $('btnOuvirAval').onclick = () => falarTexto(`Nota ${pct} de 100. ` + ks.map(k => `${CRIT_NOMES[k]}: ${Math.max(0, Math.min(10, r[k].nota|0))} de 10. ${r[k].comentario}`).join(' ')
+      + ` Melhor momento: ${r.melhor_momento}. Principal ajuste: ${r.melhorar}. Posicionamento sugerido: ${r.frase_sugerida}.`, 'narrador');
+    $('btnFechar').onclick = () => { $('evalOverlay').hidden = true; };
+    const tx = resultadoTexto(r, pct);
+    $('btnImg').onclick = () => imagemResultado(r, pct, tx);
+    if (S.envio){ if (G.enviado) { $('envioMsg').className = 'envio-ok'; $('envioMsg').textContent = 'Resultado desta visita já foi enviado ao instrutor.'; } else enviarResultado(r, pct, tx); }
+    if ($('btnForm')) $('btnForm').onclick = () => enviarForms(tx);
+  } catch(e){
+    addMsg('sys', e.message);
+    const w = document.createElement('div'); w.className = 'row'; w.style.justifyContent = 'center';
+    const bt = document.createElement('button'); bt.className = 'btn'; bt.textContent = 'Tentar avaliar de novo';
+    bt.onclick = () => { w.remove(); $('btnEval').click(); };
+    w.appendChild(bt); $('chat').appendChild(w); $('chat').scrollTop = $('chat').scrollHeight;
+  }
+  busy($('btnEval'), false);
+};
+
+/* ========================= MODO TURMA (teste em grupo + Google Forms) ========================= */
+const FORM_CAMPOS = ['GRUPO','INTEGRANTES','CENARIO','NOTA','CRITERIOS','MOMENTO','CONVERSA'];
+function parseForm(link){
+  try {
+    const u = new URL(link.trim());
+    if (!/docs\.google\.com$/.test(u.hostname) || !/\/forms\//.test(u.pathname)) return null;
+    const base = u.origin + u.pathname.replace(/\/(formResponse|viewform).*$/, '') + '/viewform';
+    const ids = {};
+    u.searchParams.forEach((v, k) => {
+      if (!/^entry\.\d+$/.test(k)) return;
+      const n = v.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toUpperCase().trim();
+      const campo = FORM_CAMPOS.find(c => n.startsWith(c));
+      if (campo) ids[campo] = k;
+    });
+    return { base, ids };
+  } catch(e){ return null; }
+}
+function statusForm(){
+  const f = S.form ? parseForm(S.form) : null;
+  if (!S.form) return 'Nenhum formulário configurado.';
+  if (!f) return 'Link inválido. Use o link pré-preenchido do Google Forms.';
+  const ok = FORM_CAMPOS.filter(c => f.ids[c]), falta = FORM_CAMPOS.filter(c => !f.ids[c]);
+  return `Campos encontrados: ${ok.join(', ') || 'nenhum'}.` + (falta.length ? ` Faltando: ${falta.join(', ')}.` : ' Tudo certo.');
+}
+
+/* cenário por número do grupo: 16 combinações diferentes, evento fixo por grupo */
+const ORDEM_P = ['A','B','C','D'], ORDEM_E = ['dez','out','fev','jul'];
+function cenarioDoGrupo(n){
+  const i = (n - 1) % 16;
+  return { p: ORDEM_P[i % 4], e: ORDEM_E[(Math.floor(i / 4) + i) % 4], ev: (n - 1) % KB.eventos.length };
+}
+(function(){
+  const sel = $('grpNum'); for (let n = 1; n <= 16; n++) sel.insertAdjacentHTML('beforeend', `<option value="${n}">Grupo ${n}</option>`);
+  sel.addEventListener('change', () => {
+    if (!document.body.classList.contains('turma')) return;
+    const c = cenarioDoGrupo(+sel.value); $('selPersona').value = c.p; $('selEpoca').value = c.e; renderFicha();
+  });
+})();
+
+/* aplica a configuração embutida no arquivo da turma */
+if (window.TURMA){
+  Object.assign(S, { key: TURMA.key || S.key, model: TURMA.model || S.model, form: TURMA.form || '', envio: TURMA.envio || '', voz: TURMA.voz || 'azure' });
+  document.body.classList.add('turma');
+  $('selLimite').value = String(TURMA.limite || 20);
+  ['selPersona','selEpoca','selLimite'].forEach(id => $(id).disabled = true);
+  $('chkEvento').checked = true;
+  document.querySelector('[data-tab="sim"]').click();
+  $('grpNum').dispatchEvent(new Event('change'));
+  updBanner();
+}
+
+/* configuração (aba Configurar IA) */
+$('formLink').value = S.form || '';
+$('formStatus').textContent = statusForm();
+$('formLink').addEventListener('input', () => { S.form = $('formLink').value.trim(); $('formStatus').textContent = statusForm(); try { localStorage.setItem('argds60', JSON.stringify(S)); } catch(e){} });
+$('urlApp').value = /^https:/.test(location.protocol) ? location.origin + location.pathname : URL_APP_PADRAO;
+$('btnLinkTurma').onclick = async () => {
+  S.key = $('apiKey').value.trim() || S.key; S.model = $('model').value; S.envio = $('envioUrl').value.trim();
+  if (!temIA()){ $('envioStatus').textContent = 'Coloque a chave da API ou o link do Apps Script antes de gerar o link da turma.'; return; }
+  const cfg = { key:S.key, model:S.model, form:S.form, envio:S.envio, voz:$('vozTipo').value, limite:+$('turmaLimite').value };
+  const link = $('urlApp').value.trim().replace(/#.*$/, '') + '#t=' + b64url(JSON.stringify(cfg));
+  $('linkTurma').hidden = false; $('linkTurma').value = link; $('linkTurma').select();
+  let ok = false; try { await navigator.clipboard.writeText(link); ok = true; } catch(e){ try { ok = document.execCommand('copy'); } catch(e2){} }
+  $('envioStatus').textContent = (ok ? 'Link da turma copiado. ' : 'Copie o link abaixo. ') + 'Mande para os grupos (WhatsApp ou e-mail): ele leva a chave, então não poste em lugar público.';
+};
+$('btnArquivoTurma').onclick = () => {
+  S.key = $('apiKey').value.trim(); S.model = $('model').value; S.form = $('formLink').value.trim();
+  if (!temIA()){ $('envioStatus').textContent = 'Coloque a chave da API ou o link do Apps Script antes de gerar o arquivo da turma.'; return; }
+  S.envio = $('envioUrl').value.trim();
+  const cfg = { key:S.key, model:S.model, form:S.form, envio:S.envio, voz:$('vozTipo').value, limite:+$('turmaLimite').value };
+  const html = ORIGINAL.replace('<script>\n(function(){', `<script id="turma-cfg">window.TURMA=${JSON.stringify(cfg).replace(/</g,'\\u003c')};<\/script>\n<script>\n(function(){`);
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(new Blob([html], { type:'text/html' }));
+  a.download = 'visita_fazenda_turma.html'; a.click();
+  setTimeout(() => URL.revokeObjectURL(a.href), 2000);
+  $('envioStatus').textContent = S.envio ? 'Arquivo da turma gerado, com envio automático.' : 'Arquivo da turma gerado SEM envio automático: os grupos terão de baixar e mandar os arquivos.';
+};
+
+/* resultado: imagem e envio */
+function resultadoTexto(r, pct){
+  const ks = Object.keys(CRIT_NOMES);
+  return {
+    GRUPO: `${$('grpNum').selectedOptions[0].textContent}${$('grpNome').value.trim() ? ' · ' + $('grpNome').value.trim() : ''}`,
+    INTEGRANTES: $('grpInt').value.trim() || '(não informado)',
+    CENARIO: `${G.persona.nome} · ${G.epoca.nome} · evento: ${G.evento.txt}`,
+    NOTA: `${pct}/100 (interesse final ${G.interesse}${G.resultado === 'win' ? ', visita ganha' : G.resultado === 'lose' ? ', visita perdida' : ''})`,
+    CRITERIOS: ks.map(k => `${CRIT_NOMES[k]}: ${r[k].nota}/10. ${r[k].comentario}`).join('\n'),
+    MOMENTO: `Melhor momento: ${r.melhor_momento}\nPrincipal ajuste: ${r.melhorar}\nPosicionamento sugerido: ${r.frase_sugerida}`,
+    CONVERSA: G.hist.map(m => (m.role === 'user' ? 'VENDEDOR: ' : 'PRODUTOR: ') + m.parts[0].text.replace(/\n\n\(Interesse atual.*\)$/s,'').replace(/^\[NARRADOR\]\s*/,'[EVENTO] ')).join('\n')
+  };
+}
+function enviarForms(t){
+  const f = parseForm(S.form || '');
+  if (!f) { alert('O formulário não está configurado neste arquivo.'); return; }
+  const p = new URLSearchParams({ usp:'pp_url' });
+  FORM_CAMPOS.forEach(c => { if (f.ids[c]) p.set(f.ids[c], c === 'CONVERSA' && t[c].length > 2500 ? t[c].slice(0, 2500) + '\n[...]' : t[c]); });
+  window.open(f.base + '?' + p.toString(), '_blank', 'noopener');
+}
+function quebra(ctx, txt, max){
+  const out = []; let linha = '';
+  txt.split(/\s+/).forEach(w => { const t = linha ? linha + ' ' + w : w; if (ctx.measureText(t).width > max && linha){ out.push(linha); linha = w; } else linha = t; });
+  if (linha) out.push(linha); return out;
+}
+function desenharResultado(r, pct, t){
+  const W = 1080, H = 1350, c = document.createElement('canvas'); c.width = W; c.height = H;
+  const x = c.getContext('2d'), F = 'Roboto, Arial, sans-serif';
+  x.fillStyle = '#FFFFFF'; x.fillRect(0, 0, W, H);
+  x.fillStyle = '#A71D21'; x.fillRect(0, H - 40, W, 40); x.fillRect(0, 0, 14, H - 40);
+  x.fillStyle = '#A71D21'; x.font = `700 28px ${F}`; x.fillText('RESULTADO DA VISITA · 400R DN', 70, 90);
+  x.fillStyle = '#1A1A1A'; x.font = `700 48px ${F}`; x.fillText(t.GRUPO, 70, 160);
+  x.fillStyle = '#5A5550'; x.font = `400 28px ${F}`;
+  let y = 210; quebra(x, t.INTEGRANTES, 940).slice(0,2).forEach(l => { x.fillText(l, 70, y); y += 38; });
+  y += 6; quebra(x, `${G.persona.nome} · ${G.epoca.nome}`, 940).forEach(l => { x.fillText(l, 70, y); y += 38; });
+  x.fillStyle = '#FDF3F3'; x.fillRect(70, y + 10, 940, 150); x.strokeStyle = '#A71D21'; x.lineWidth = 3; x.strokeRect(70, y + 10, 940, 150);
+  x.fillStyle = '#A71D21'; x.font = `700 96px ${F}`; x.fillText(`${pct}`, 100, y + 125);
+  const wN = x.measureText(`${pct}`).width; x.font = `700 32px ${F}`; x.fillText('/100', 100 + wN + 10, y + 125);
+  x.fillStyle = '#1A1A1A'; x.font = `400 28px ${F}`;
+  x.fillText(`Interesse final do produtor: ${G.interesse}`, 430, y + 75);
+  x.fillText(G.resultado === 'win' ? 'Visita ganha: aceitou o próximo passo' : G.resultado === 'lose' ? 'Visita perdida' : 'Visita encerrada pelo grupo', 430, y + 120);
+  y += 220;
+  Object.keys(CRIT_NOMES).forEach(k => {
+    const v = Math.max(0, Math.min(10, r[k].nota|0)), cor = v >= 8 ? '#2F6B4F' : v >= 5 ? '#C98A1B' : '#A71D21';
+    x.fillStyle = '#1A1A1A'; x.font = `700 28px ${F}`; x.fillText(CRIT_NOMES[k], 70, y);
+    x.fillStyle = cor; x.textAlign = 'right'; x.fillText(`${v}/10`, 1010, y); x.textAlign = 'left';
+    x.fillStyle = '#EEECE8'; x.fillRect(70, y + 14, 940, 14); x.fillStyle = cor; x.fillRect(70, y + 14, 94 * v, 14);
+    y += 66;
+  });
+  x.fillStyle = '#1A1A1A'; x.font = `700 28px ${F}`; x.fillText('Principal ajuste', 70, y + 10);
+  x.font = `400 26px ${F}`; x.fillStyle = '#5A5550'; y += 50;
+  quebra(x, r.melhorar, 940).slice(0,3).forEach(l => { x.fillText(l, 70, y); y += 36; });
+  x.fillStyle = '#1A1A1A'; x.font = `700 28px ${F}`; x.fillText('Melhor momento', 70, y + 30);
+  x.font = `400 26px ${F}`; x.fillStyle = '#5A5550'; y += 70;
+  quebra(x, r.melhor_momento, 940).slice(0,2).forEach(l => { x.fillText(l, 70, y); y += 36; });
+  if (r.conhecimento && r.conhecimento.comentario && y < H - 200){
+    x.fillStyle = '#1A1A1A'; x.font = `700 28px ${F}`; x.fillText('Conhecimento da máquina', 70, y + 30);
+    x.font = `400 26px ${F}`; x.fillStyle = '#5A5550'; y += 70;
+    quebra(x, r.conhecimento.comentario, 940).slice(0, Math.max(1, Math.min(3, Math.floor((H - 130 - y) / 36)))).forEach(l => { x.fillText(l, 70, y); y += 36; });
+  }
+  x.fillStyle = '#8C8680'; x.font = `400 22px ${F}`; x.fillText(`New Leader · Treinamento comercial · ${new Date().toLocaleDateString('pt-BR')}`, 70, H - 70);
+  return c;
+}
+function imagemResultado(r, pct, t){
+  const a = document.createElement('a'); a.href = desenharResultado(r, pct, t).toDataURL('image/png');
+  a.download = nomeArquivo() + '.png'; a.click();
+}
+function nomeArquivo(){
+  const n = String($('grpNum').value).padStart(2, '0');
+  const nome = $('grpNome').value.trim().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/[^\w]+/g,'_').replace(/^_|_$/g,'').slice(0, 30);
+  return `resultado_grupo${n}${nome ? '_' + nome : ''}`;
+}
+/* dados do resultado (o script novo ignora; o antigo ainda grava na planilha) */
+function linhaResultado(r, pct, t){
+  const ks = Object.keys(CRIT_NOMES);
+  return [
+    ['Data', new Date().toLocaleString('pt-BR')],
+    ['Grupo', $('grpNum').value], ['Nome do grupo', $('grpNome').value.trim()], ['Integrantes', t.INTEGRANTES],
+    ['Cliente', G.persona.nome], ['Época', G.epoca.nome], ['Evento', G.evento.txt],
+    ['Nota (0-100)', pct], ['Interesse final', G.interesse],
+    ['Resultado', G.resultado === 'win' ? 'Visita ganha' : G.resultado === 'lose' ? 'Visita perdida' : 'Encerrada pelo grupo'],
+    ['Perguntas feitas', G.turno],
+    ...ks.filter(k => k !== 'conhecimento').flatMap(k => [[CRIT_NOMES[k] + ' (0-10)', r[k].nota], [CRIT_NOMES[k] + ' · comentário', r[k].comentario]]),
+    ['Melhor momento', r.melhor_momento], ['Principal ajuste', r.melhorar], ['Posicionamento sugerido', r.frase_sugerida],
+    ['Dor escondida', G.persona.dor], ['Conversa', t.CONVERSA],
+    [CRIT_NOMES.conhecimento + ' (0-10)', r.conhecimento.nota], [CRIT_NOMES.conhecimento + ' · comentário', r.conhecimento.comentario],
+    ['Perguntas técnicas: certas / erradas / vou confirmar', `${G.tec.certo + G.tec.parcial} / ${G.tec.errado} / ${G.tec.nao_sabe}`]
+  ];
+}
+/* envio automático da imagem do resultado para a pasta da turma (Apps Script) */
+const ENVIO_TOKEN = 'oXG7mBHuqRmPnlXu';
+async function enviarResultado(r, pct, t){
+  const el = $('envioMsg'); if (!el) return;
+  const col = linhaResultado(r, pct, t);
+  const payload = { token: ENVIO_TOKEN, nome: nomeArquivo(), cabecalho: col.map(c => c[0]), valores: col.map(c => c[1]),
+    png: desenharResultado(r, pct, t).toDataURL('image/png').split(',')[1] };
+  el.className = 'note'; el.textContent = 'Enviando o resultado para o instrutor...';
+  for (let i = 0; i < 3; i++){
+    try {
+      const resp = await fetch(S.envio, { method:'POST', body: JSON.stringify(payload) });
+      const d = await resp.json();
+      if (d.ok){ G.enviado = true; el.className = 'envio-ok'; el.textContent = 'Resultado enviado para o instrutor. Não precisa fazer mais nada.'; return; }
+      if (d.erro === 'token') break;
+    } catch(e){}
+    await espera(2000 * (i + 1));
+  }
+  el.className = 'envio-erro';
+  el.innerHTML = 'Não foi possível enviar o resultado. <button class="btn sec" id="btnReenvio">Tentar enviar de novo</button> Se não der, baixe a imagem e entregue ao instrutor.';
+  $('btnReenvio').onclick = () => enviarResultado(r, pct, t);
+}
+if (!S.envio && !window.TURMA) S.envio = 'https://script.google.com/macros/s/AKfycbzugN3L5pSrfNlCRX-MjM-xbkwhB_MAbLM8NoAsLnsM7EZFAul1XumcYa2mRfHzPyvW/exec';
+if ($('avisoDemo')) $('avisoDemo').hidden = temIA(); updBanner();
+$('envioUrl').value = S.envio || '';
+$('envioUrl').addEventListener('input', () => { S.envio = $('envioUrl').value.trim(); try { localStorage.setItem('argds60', JSON.stringify(S)); } catch(e){} });
+$('btnTestaEnvio').onclick = async () => {
+  const u = $('envioUrl').value.trim();
+  if (!/^https:\/\/script\.google(usercontent)?\.com\//.test(u)){ $('envioStatus').textContent = 'Cole o link do app da Web do Apps Script (termina em /exec).'; return; }
+  $('envioStatus').textContent = 'Testando...';
+  try { const d = await (await fetch(u)).json(); $('envioStatus').textContent = d.ok ? 'Envio funcionando.' : 'O script respondeu com erro.'; }
+  catch(e){ $('envioStatus').textContent = 'Não consegui falar com o script. Confira se o acesso está como "Qualquer pessoa".'; }
+};
+
+/* ========================= CALCULADORA ========================= */
+const brl = v => v.toLocaleString('pt-BR', { style:'currency', currency:'BRL', maximumFractionDigits:0 });
+const num = (v,d=0) => v.toLocaleString('pt-BR', { maximumFractionDigits:d });
+function calc(){
+  const g = id => parseFloat($(id).value) || 0;
+  const area=g('cArea'), dose=g('cDose'), preco=g('cPreco'), erro=g('cErro'), dens=parseFloat($('cProd').value), vel=g('cVel'), ef=g('cEf');
+  const gasto = area*dose/1000*preco, um = gasto*0.01, econ = gasto*erro/100;
+  const kgTanque = 5.66*dens*1000, haTanque = dose>0 ? kgTanque/dose : 0;
+  const haH = 36*vel/10*ef/100, hTanque = haH>0 ? haTanque/haH : 0;
+  const k = (big, label) => `<div class="kpi"><strong>${big}</strong><span>${label}</span></div>`;
+  $('calcOut').innerHTML =
+    k(brl(gasto), 'gasto com fertilizante por safra') +
+    k(brl(um), 'valor de cada 1% de erro') +
+    k(brl(econ), `economia por safra com ${num(erro,1)}% de erro evitado`) +
+    k(num(kgTanque) + ' kg', 'por tanque (5,66 m³)') +
+    k(num(haTanque) + ' ha', 'por tanque nesta dose') +
+    k(num(haH,1) + ' ha/h', 'efetivos (36 m)') +
+    k(num(hTanque*60) + ' min', 'de trabalho por tanque');
+}
+['cArea','cDose','cPreco','cErro','cProd','cVel','cEf'].forEach(id => $(id).addEventListener('input', calc));
+calc();
+})();
+</script>
+</body>
+</html>
