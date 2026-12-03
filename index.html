@@ -505,6 +505,8 @@ const URL_APP_PADRAO = 'https://hpsmatheus-afk.github.io/hpsmatheus/visita/';
 const b64url = t => btoa(unescape(encodeURIComponent(t))).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,'');
 const deB64url = t => decodeURIComponent(escape(atob(t.replace(/-/g,'+').replace(/_/g,'/'))));
 try { const m = location.hash.match(/[#&]t=([^&]+)/); if (m && !window.TURMA) window.TURMA = JSON.parse(deB64url(m[1])); } catch(e){}
+// atalho do QR code dos alunos: #turma abre direto o jogo, com IA, voz e envio pelo Apps Script (sem chave no link)
+if (!window.TURMA && /^#turma$/i.test(location.hash)) window.TURMA = { envio: 'https://script.google.com/macros/s/AKfycbzugN3L5pSrfNlCRX-MjM-xbkwhB_MAbLM8NoAsLnsM7EZFAul1XumcYa2mRfHzPyvW/exec', voz: 'azure', limite: 14 };
 const ORIGINAL = (() => { const d = document.documentElement.cloneNode(true); const c = d.querySelector('#turma-cfg'); if (c) c.remove(); return '<!DOCTYPE html>\n' + d.outerHTML; })();
 const $ = id => document.getElementById(id);
 
